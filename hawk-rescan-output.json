@@ -1,0 +1,23 @@
+﻿hawk.exe : Aug 10, 2026 3:41:30 PM io.grpc.netty.shaded.io.grpc.netty.TcpMetrics loadEpollInfo
+In C:\Users\phill\AppData\Local\Temp\ps-script-e6fc9c11-8291-4197-833a-6b2ebe3cd356.ps1:117 Zeichen:1
++ & $hawk rescan --scan-id d095f3e5-53cf-4119-b098-95cb1c86a9e8 --json- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Aug 10, 2026 3:...s loadEpollInfo:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFORMATION: Epoll available during static init of TcpMetrics:false
+{
+  "scan" : {
+    "id" : "2ad1e2ae-1a95-447b-b583-b948fd7b7791",
+    "applicationId" : "6e93d79e-d7c5-4ea4-8ccc-0dabda079150",
+    "environment" : "Development",
+    "host" : "http://localhost:5173",
+    "status" : "COMPLETED",
+    "duration" : null,
+    "platformUrl" : null
+  },
+  "findings" : [ ],
+  "errors" : [ ],
+  "warnings" : [ ],
+  "thresholdResult" : "PASS"
+}

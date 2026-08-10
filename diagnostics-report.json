@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-08-10T13:47:49.518Z",
+  "node": "v22.22.0",
+  "checks": [
+    {
+      "name": "project files",
+      "status": "ok",
+      "detail": "all present"
+    },
+    {
+      "name": "env config",
+      "status": "ok",
+      "detail": "url=true, anonKey=true (values never shown)"
+    },
+    {
+      "name": "lint (oxlint)",
+      "status": "ok",
+      "detail": "no issues"
+    },
+    {
+      "name": "typecheck",
+      "status": "ok",
+      "detail": "no type errors"
+    },
+    {
+      "name": "npm audit",
+      "status": "ok",
+      "detail": "0 vulnerabilities"
+    },
+    {
+      "name": "codebase markers",
+      "status": "ok",
+      "detail": "TODO=0, FIXME=0, console.log=0, dangerouslySetInnerHTML=0, eval=0, new Function=0, suspicious literals=0"
+    }
+  ],
+  "lint": {
+    "ok": true,
+    "output": "\n> frbacktest@0.0.0 lint\n> oxlint\n\n"
+  },
+  "typecheck": {
+    "ok": true,
+    "output": ""
+  },
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "markers": {
+    "todo": 0,
+    "fixme": 0,
+    "consoleLog": 0,
+    "dangerouslySetInnerHTML": 0,
+    "evalCalls": 0,
+    "newFunction": 0,
+    "hardcodedSecrets": []
+  },
+  "env": {
+    "envFilePresent": true,
+    "url": true,
+    "anonKey": true
+  },
+  "files": {
+    "missing": []
+  }
+}

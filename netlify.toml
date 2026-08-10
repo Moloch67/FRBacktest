@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# React Router owns the URLs, so every path that isn't a real file has to be
+# served index.html. Without this, refreshing on /journal returns a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

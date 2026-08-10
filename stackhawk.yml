@@ -1,0 +1,26 @@
+app:
+  applicationId: ${APP_ID:6e93d79e-d7c5-4ea4-8ccc-0dabda079150}
+  env: ${APP_ENV:Development}
+  host: ${APP_HOST:http://localhost:5173}
+hawk:
+  spider:
+    ajax: true
+    maxDurationMinutes: 4
+    ajaxBrowser: CHROME_HEADLESS
+    seedPaths:
+      - /
+      - /login
+      - /signup
+      - /forgot-password
+      - /impressum
+      - /datenschutz
+      - /agb
+      - /cookies
+      - /widerruf
+tags:
+  - name: _STACKHAWK_AGENT
+    value: ${HAWK_AGENT:none}
+  - name: _STACKHAWK_GIT_COMMIT_SHA
+    value: ${COMMIT_SHA:none}
+  - name: _STACKHAWK_GIT_BRANCH
+    value: ${BRANCH_NAME:none}

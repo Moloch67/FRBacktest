@@ -1,0 +1,205 @@
+﻿hawk.exe : Aug 10, 2026 3:39:06 PM io.grpc.netty.shaded.io.grpc.netty.TcpMetrics loadEpollInfo
+In C:\Users\phill\AppData\Local\Temp\ps-script-b67a746c-8eba-4eed-a34f-dcb48dbdc9ce.ps1:119 Zeichen:1
++ & $hawk scan --json-output stackhawk.yml *>&1 | Out-File -FilePath ha ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Aug 10, 2026 3:...s loadEpollInfo:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFORMATION: Epoll available during static init of TcpMetrics:false
+{
+  "scan" : {
+    "id" : "d095f3e5-53cf-4119-b098-95cb1c86a9e8",
+    "applicationId" : "6e93d79e-d7c5-4ea4-8ccc-0dabda079150",
+    "environment" : "Development",
+    "host" : "http://localhost:5173",
+    "status" : "COMPLETED",
+    "duration" : null,
+    "platformUrl" : null
+  },
+  "findings" : [ {
+    "name" : "Missing Anti-clickjacking Header",
+    "severity" : "Medium",
+    "count" : 12,
+    "cweId" : "Information Leakage",
+    "paths" : [ {
+      "path" : "/login",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/signup",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/cookies",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/sitemap.xml",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/forgot-password",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/agb",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/datenschutz",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/robots.txt",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/impressum",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/widerruf",
+      "method" : "GET",
+      "status" : "New"
+    } ]
+  }, {
+    "name" : "X-Content-Type-Options Header Missing",
+    "severity" : "Low",
+    "count" : 17,
+    "cweId" : "Information Leakage",
+    "paths" : [ {
+      "path" : "/@vite/client",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/favicon.svg",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/src/main.tsx",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/src/data/instruments.ts",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/src/data/loadCandles.ts",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/agb",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/login",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/impressum",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/forgot-password",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/signup",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/widerruf",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/datenschutz",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/sitemap.xml",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/robots.txt",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/cookies",
+      "method" : "GET",
+      "status" : "New"
+    } ]
+  }, {
+    "name" : "Content Security Policy (CSP) Header Not Set",
+    "severity" : "Medium",
+    "count" : 12,
+    "cweId" : "Information Leakage",
+    "paths" : [ {
+      "path" : "/agb",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/login",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/impressum",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/forgot-password",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/signup",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/widerruf",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/datenschutz",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/sitemap.xml",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/robots.txt",
+      "method" : "GET",
+      "status" : "New"
+    }, {
+      "path" : "/cookies",
+      "method" : "GET",
+      "status" : "New"
+    } ]
+  } ],
+  "errors" : [ ],
+  "warnings" : [ ],
+  "thresholdResult" : "PASS"
+}

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://frbacktest.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://frbacktest.vercel.app/login</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://frbacktest.vercel.app/signup</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frbacktest.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://frbacktest.vercel.app/contact/thank-you</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://frbacktest.vercel.app/impressum</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://frbacktest.vercel.app/datenschutz</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://frbacktest.vercel.app/agb</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://frbacktest.vercel.app/cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://frbacktest.vercel.app/widerruf</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

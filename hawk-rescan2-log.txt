@@ -1,0 +1,9 @@
+﻿ Authenticating to platform
+ Parsing configuration files
+                                                                                                                                                                                                       
+
+No plugins alerted in scan: No plugins raised alerts in scan: 2ad1e2ae-1a95-447b-b583-b948fd7b7791
+
+Documentation
+https://docs.stackhawk.com
+

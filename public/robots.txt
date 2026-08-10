@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# App-internal routes are not meant for search engines.
+Disallow: /dashboard
+Disallow: /replay
+Disallow: /statistics
+Disallow: /journal
+Disallow: /scanner
+Disallow: /portfolio
+Disallow: /progress
+Disallow: /account
+Disallow: /upgrade
+Disallow: /admin
+Disallow: /admin-console
+
+Sitemap: https://frbacktest.vercel.app/sitemap.xml

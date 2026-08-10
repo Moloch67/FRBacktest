@@ -1,0 +1,3556 @@
+﻿{
+  "scan_id": "d095f3e5-53cf-4119-b098-95cb1c86a9e8",
+  "request_health": {
+    "timeout": 0,
+    "connection_failure": 1,
+    "timeout_streak_max": 0
+  },
+  "scan_flags": [],
+  "paths": [
+    {
+      "method": "GET",
+      "path": "/async/folae",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 256,
+        "p90_bucket": 256,
+        "max_bucket": 256,
+        "est_total_ms": 192
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/robots.txt",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/sftp-config.json",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.env",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/filezilla.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/CVS/root",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/env",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/sbom",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/server-status",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/datenschutz",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 13
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/.git/index",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACE",
+      "path": "/src/data/loadCandles.ts",
+      "total_requests": 4,
+      "status_counts": {
+        "200": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 15
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/conditions",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/forgot-password",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/logfile",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/instruments.ts",
+      "total_requests": 17,
+      "status_counts": {
+        "200": 17
+      },
+      "class_2xx": 17,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 16,
+        "est_total_ms": 79
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WS_FTP.ini",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/src/data",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/composer.json",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.svg",
+      "total_requests": 15,
+      "status_counts": {
+        "200": 15
+      },
+      "class_2xx": 15,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 32,
+        "max_bucket": 32,
+        "est_total_ms": 210
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/threaddump",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/robots.txt",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 32,
+        "max_bucket": 32,
+        "est_total_ms": 204
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/widerruf",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/vim_settings.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/caches",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/liquibase",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/5769176495813275987",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/robots.txt/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite",
+      "total_requests": 55,
+      "status_counts": {
+        "200": 55
+      },
+      "class_2xx": 55,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 32,
+        "max_bucket": 128,
+        "est_total_ms": 543
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.svn/entries",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.php_cs.cache",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/@vite/client",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 16
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/src/main.tsx",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 2
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WEB-INF/classes/main/tsx.class",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/forgot-password",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 13
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/info",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/prometheus",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/server.key",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/flyway",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/loadCandles.ts/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/2629446960184854075",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.htaccess",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/favicon.svg",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 0,
+        "max_bucket": 0,
+        "est_total_ms": 0
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/favicon.svg",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 2
+      },
+      "flags": []
+    },
+    {
+      "method": "POST",
+      "path": "/ListAccounts",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 256,
+        "p90_bucket": 256,
+        "max_bucket": 256,
+        "est_total_ms": 192
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/agb",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 426
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/impressum",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 420
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/.git/index",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/auditevents",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/sitemap.xml/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WEB-INF/classes/1/0.class",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WEB-INF/classes/favicon/svg.class",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.git/config",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/quartz",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/mappings",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/.svn/text-base/main.tsx.svn-base",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/src/data/loadCandles.ts",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 0,
+        "max_bucket": 0,
+        "est_total_ms": 0
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.svg/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/phpinfo.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/config/database.yml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/sitemanager.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/impressum",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/.svn/text-base/loadCandles.ts.svn-base",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/3401379702051642863",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/login",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "TRACK",
+      "path": "/sitemap.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/startup",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/scheduledtasks",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/key.pem",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/metrics",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/robots.txt",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 10
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/vb_test.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/signup",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/ohttp_gateway/hpke_public_keys/sbc_prod",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 128,
+        "p90_bucket": 128,
+        "max_bucket": 128,
+        "est_total_ms": 96
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/cookies",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/src/.git/index",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.ssh/id_rsa",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/instruments.ts/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/",
+      "total_requests": 8,
+      "status_counts": {
+        "204": 8
+      },
+      "class_2xx": 8,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 32
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACE",
+      "path": "/favicon.svg",
+      "total_requests": 4,
+      "status_counts": {
+        "200": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 36
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.idea/WebServers.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/sites/default/private/files/backup_migrate/scheduled/test.txt",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/_framework/blazor.boot.json",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/src/data/instruments.ts",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 2
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/ws_ftp.ini",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/O3I41",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/loggers",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "POST",
+      "path": "/favicon.svg",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/src",
+      "total_requests": 55,
+      "status_counts": {
+        "200": 55
+      },
+      "class_2xx": 55,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 32,
+        "max_bucket": 128,
+        "est_total_ms": 612
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/app/etc/local.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/winscp.ini",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/httpexchanges",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 18
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/test.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/rest/v1/site_settings",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 1,
+        "301": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 1,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 256,
+        "max_bucket": 256,
+        "est_total_ms": 216
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACE",
+      "path": "/src/main.tsx",
+      "total_requests": 4,
+      "status_counts": {
+        "200": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 15
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/2142266533525562756",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/forgot-password",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 408
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/health",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 18
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/datenschutz",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/WEB-INF/applicationContext.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "POST",
+      "path": "/src/data/loadCandles.ts",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.svn/text-base/favicon.svg.svn-base",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/603390943810112405",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/.svn/text-base/client.svn-base",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/core",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/_wpeprivate/config.json",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WinSCP.ini",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/5192261464494495289",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WS_FTP.INI",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/datenschutz",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 408
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/config/databases.yml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/server-info",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/@vite",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/composer.lock",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/time/1/current",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 64,
+        "p90_bucket": 64,
+        "max_bucket": 64,
+        "est_total_ms": 48
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/id_dsa",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/signup",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/agb",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 16
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/myserver.key",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "total_requests": 30,
+      "status_counts": {
+        "200": 30
+      },
+      "class_2xx": 30,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 32,
+        "max_bucket": 64,
+        "est_total_ms": 449
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.ssh/id_dsa",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/impressum",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 7
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/WEB-INF/web.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/signup",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 408
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 66
+      },
+      "flags": []
+    },
+    {
+      "method": "POST",
+      "path": "/src/data/instruments.ts",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "total_requests": 17,
+      "status_counts": {
+        "200": 17
+      },
+      "class_2xx": 17,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 128,
+        "est_total_ms": 243
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/id_rsa",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/src/data/instruments.ts",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 0,
+        "max_bucket": 0,
+        "est_total_ms": 0
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/.git/index",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/site_settings",
+      "total_requests": 3,
+      "status_counts": {
+        "200": 2,
+        "301": 1
+      },
+      "class_2xx": 2,
+      "class_3xx": 1,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 1024,
+        "p90_bucket": 1024,
+        "max_bucket": 1024,
+        "est_total_ms": 1560
+      },
+      "flags": [
+        "heavy-path"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cookies",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 408
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/DEADJOE",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/src/data/loadCandles.ts",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 2
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/lfm.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/sessions",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/i.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/sitemap.xml",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/widerruf",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 32,
+        "max_bucket": 64,
+        "est_total_ms": 276
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/src/data",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 5
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/adminer.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "POST",
+      "path": "/src/main.tsx",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data",
+      "total_requests": 58,
+      "status_counts": {
+        "200": 58
+      },
+      "class_2xx": 58,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 32,
+        "max_bucket": 64,
+        "est_total_ms": 459
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/privatekey.key",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.DS_Store",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/FileZilla.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/sitemap.xml",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 32,
+        "max_bucket": 32,
+        "est_total_ms": 210
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/@vite/client",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/clientaccesspolicy.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/cookies",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 16
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/src",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/src",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 2
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/agb",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/integrationgraph",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 32,
+        "p90_bucket": 64,
+        "max_bucket": 128,
+        "est_total_ms": 408
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/crossdomain.xml",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx/zbpd3/8uoda",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/CHANGELOG.txt",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/sites/default/files/.ht.sqlite",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/heapdump",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/info.php",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/@vite",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 13
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/953323122281088317",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/.svn/text-base/instruments.ts.svn-base",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 3
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/.svn/wc.db",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 2,
+        "max_bucket": 2,
+        "est_total_ms": 1
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/configprops",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 6
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/login",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 10
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACK",
+      "path": "/src/main.tsx",
+      "total_requests": 1,
+      "status_counts": {
+        "400": 1
+      },
+      "class_2xx": 0,
+      "class_3xx": 0,
+      "class_4xx": 1,
+      "class_5xx": 0,
+      "error_rate": 1.0,
+      "time": {
+        "p50_bucket": 0,
+        "p90_bucket": 0,
+        "max_bucket": 0,
+        "est_total_ms": 0
+      },
+      "flags": [
+        "error-prone"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/shutdown",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 4
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/actuator/beans",
+      "total_requests": 2,
+      "status_counts": {
+        "200": 2
+      },
+      "class_2xx": 2,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 9
+      },
+      "flags": []
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/widerruf",
+      "total_requests": 4,
+      "status_counts": {
+        "204": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 2,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 5
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/loadCandles.ts",
+      "total_requests": 14,
+      "status_counts": {
+        "200": 14
+      },
+      "class_2xx": 14,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 8,
+        "p90_bucket": 8,
+        "max_bucket": 8,
+        "est_total_ms": 64
+      },
+      "flags": []
+    },
+    {
+      "method": "TRACE",
+      "path": "/src/data/instruments.ts",
+      "total_requests": 4,
+      "status_counts": {
+        "200": 4
+      },
+      "class_2xx": 4,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 4,
+        "p90_bucket": 4,
+        "max_bucket": 4,
+        "est_total_ms": 12
+      },
+      "flags": []
+    },
+    {
+      "method": "GET",
+      "path": "/src/3123431616921305915",
+      "total_requests": 1,
+      "status_counts": {
+        "200": 1
+      },
+      "class_2xx": 1,
+      "class_3xx": 0,
+      "class_4xx": 0,
+      "class_5xx": 0,
+      "error_rate": 0.0,
+      "time": {
+        "p50_bucket": 16,
+        "p90_bucket": 16,
+        "max_bucket": 16,
+        "est_total_ms": 12
+      },
+      "flags": []
+    }
+  ],
+  "operations": []
+}

@@ -1,0 +1,580 @@
+﻿hawk.exe : Fetching scan details...
+In C:\Users\phill\AppData\Local\Temp\ps-script-ea263055-0882-425e-941e-074307ce79d0.ps1:118 Zeichen:1
++ & $hawk op scan get --app 6e93d79e-d7c5-4ea4-8ccc-0dabda079150 --deta ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Fetching scan details...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 3 plugin details and remediation data...
+Fetching 30 HTTP messages...
+Assembling output...
+{
+  "schema_version": "1.0",
+  "scan": {
+    "id": "d095f3e5-53cf-4119-b098-95cb1c86a9e8",
+    "application_id": "6e93d79e-d7c5-4ea4-8ccc-0dabda079150",
+    "application_name": "frbacktest",
+    "environment": "Development",
+    "host": "http://localhost:5173",
+    "status": "COMPLETED",
+    "completed_at": "2026-08-10T13:39:00.208+00:00",
+    "duration_seconds": 43.0,
+    "hawkscan_version": "6.3.0",
+    "policy": "HawkScan Default",
+    "user": "momohemati938@gmail.com",
+    "tags": {
+      "_STACKHAWK_GIT_COMMIT_SHA": "none",
+      "_STACKHAWK_GIT_BRANCH": "Development",
+      "_STACKHAWK_AGENT": "cursor"
+    }
+  },
+  "summary": {
+    "total_findings": 30,
+    "by_severity": {
+      "high": 0,
+      "medium": 20,
+      "low": 10
+    },
+    "by_status": {
+      "new": 30
+    },
+    "urls_scanned": 19
+  },
+  "findings": [
+    {
+      "plugin_id": "10020-1",
+      "plugin_name": "Missing Anti-clickjacking Header",
+      "severity": "Medium",
+      "cwe_id": "1021",
+      "description": "### Remediation\n\nTo fix the vulnerability of \"Missing Anti-clickjacking Header\", you need to include either the `Content-Security-Policy` header with the `frame-ancestors` directive or the `X-Frame-Options` header in the server response. These headers provide protection against ClickJacking attacks by specifying which origins are allowed to embed the page in a frame or iframe.\n\n#### Content-Security-Policy Example:\n\n```http\nContent-Security-Policy: frame-ancestors 'self' https://trusted-site.com;\n```\n\nIn this example, the `frame-ancestors` directive is set to allow embedding the page only on the same origin (`'self'`) and on the `https://trusted-site.com` origin.\n\n#### X-Frame-Options Example:\n\n```http\nX-Frame-Options: SAMEORIGIN\n```\n\nIn this example, the `X-Frame-Options` header is set to `SAMEORIGIN`, which allows embedding the page only on the same origin.\n\n### About\n\nThe vulnerability \"Missing Anti-clickjacking Header\" occurs when the server response does not include either the `Content-Security-Policy` header with the `frame-ancestors` directive or the `X-Frame-Options` header. These headers are used to protect against ClickJacking attacks, where an attacker tricks a user into clicking on a malicious element hidden behind a legitimate element on a webpage.\n\n### Risks\n\nWithout the proper anti-clickjacking headers, an application is vulnerable to ClickJacking attacks. This can lead to various security risks, including:\n\n1. **Unauthorized actions:** An attacker can trick users into performing actions on the vulnerable page without their knowledge or consent. This can include clicking on buttons, submitting forms, or interacting with sensitive functionality.\n\n2. **Phishing attacks:** ClickJacking can be used to overlay legitimate-looking login forms or other sensitive information prompts on top of trusted websites. This can trick users into entering their credentials or personal information, which can then be captured by the attacker.\n\n3. **Malware installation:** ClickJacking can be used to trick users into unknowingly downloading and installing malware on their devices. By overlaying a legitimate-looking download prompt on top of a trusted website, the attacker can deceive users into executing malicious files.\n\nIt is important to implement the appropriate anti-clickjacking headers to mitigate these risks and protect users from ClickJacking attacks.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+      ],
+      "total_paths": 10,
+      "paths": [
+        {
+          "uri_id": "34837714",
+          "finding_hash": "3d3016e0a8f7fec0b2885a59d1a613105eafd411adbf1e14e514400f94b8fd82",
+          "method": "GET",
+          "uri": "",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837704",
+          "finding_hash": "a0ff42e226e9526266beb948c37d92c15a69b6e8e720c48f4291d4c719c27817",
+          "method": "GET",
+          "uri": "/",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837701",
+          "finding_hash": "bf07b045fea9f4a4ce0d9deebf6e4443b07dc5f4f78df83c41afe6ef67b7f1e4",
+          "method": "GET",
+          "uri": "/agb",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/agb\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /agb HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837723",
+          "finding_hash": "f1434a855b951d458f7f647d3cf124a78ed91a0786525c358e9be9e06929ab9f",
+          "method": "GET",
+          "uri": "/cookies",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/cookies\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /cookies HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837717",
+          "finding_hash": "ba03c5d38c9979bb817448fa622c63075f511a1ce8708e86a06efc396544cf53",
+          "method": "GET",
+          "uri": "/datenschutz",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/datenschutz\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /datenschutz HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837710",
+          "finding_hash": "085afe08db208aabfdf06961b79883fe4b84b7668cee980b5821f053f1afc046",
+          "method": "GET",
+          "uri": "/forgot-password",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/forgot-password\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /forgot-password HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837709",
+          "finding_hash": "c012f5d95d31685c3bbe37b9465d254bb78544a4195fbd4c0f773cc9cb296543",
+          "method": "GET",
+          "uri": "/impressum",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/impressum\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /impressum HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837705",
+          "finding_hash": "c1e6d16fe18ba6267c748a872fd93631160d282309e67fc2afe82469719afa03",
+          "method": "GET",
+          "uri": "/login",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/login\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /login HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837721",
+          "finding_hash": "b3ac7b8a52986a99e17199b2ce1c8cfaca6b9683e0ea51fd45e81b7b499fd902",
+          "method": "GET",
+          "uri": "/robots.txt",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/robots.txt\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /robots.txt HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837712",
+          "finding_hash": "8f86ebfba736edd66ad3f2b21e11c7b342e353a7677087a9506200c8082c17ec",
+          "method": "GET",
+          "uri": "/signup",
+          "status": "UNKNOWN",
+          "param": "x-frame-options",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/signup\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /signup HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        }
+      ]
+    },
+    {
+      "plugin_id": "10038-1",
+      "plugin_name": "Content Security Policy (CSP) Header Not Set",
+      "severity": "Medium",
+      "cwe_id": "693",
+      "description": "### Remediation\n\nTo fix the \"Content Security Policy (CSP) Header Not Set\" vulnerability, you need to properly configure the Content Security Policy header in your web server or application. Here are the steps to remediate this issue:\n\n1. **Identify the web server or application:** Determine the technology stack used for your website or application. This could be Apache, Nginx, IIS, or a specific web framework like Express.js or Django.\n\n2. **Configure the Content Security Policy header:** Add the Content Security Policy header to your server or application configuration. The exact method will depend on the technology stack you are using.\n\n   - For Apache, add the following line to your `.htaccess` file or Apache configuration file:\n     ```apache\n     Header set Content-Security-Policy \"default-src 'self';\"\n     ```\n\n   - For Nginx, add the following line to your server block or location block:\n     ```nginx\n     add_header Content-Security-Policy \"default-src 'self';\";\n     ```\n\n   - For IIS, open the IIS Manager, select your website, and go to the \"HTTP Response Headers\" section. Add a new header with the name \"Content-Security-Policy\" and the value \"default-src 'self';\".\n\n   - For specific web frameworks, consult the documentation for that framework on how to set the Content Security Policy header.\n\n3. **Customize the Content Security Policy:** The example above sets a basic Content Security Policy that only allows resources to be loaded from the same origin. However, you may need to customize the policy based on your website's requirements. Refer to the Content Security Policy specification (https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) for more information on the available directives and their usage.\n\n4. **Test and monitor:** After configuring the Content Security Policy header, thoroughly test your website or application to ensure that all resources are being loaded correctly. Monitor your application's security logs and reports to detect any potential violations or issues with the Content Security Policy.\n\n### About\n\nContent Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross-Site Scripting (XSS) and data injection attacks. These attacks can be used for various malicious purposes, such as data theft, site defacement, or distribution of malware.\n\nCSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on a page. The covered types of content include JavaScript, CSS, HTML frames, fonts, images, and embeddable objects like Java applets, ActiveX, audio, and video files.\n\nBy properly configuring the Content Security Policy header, you can restrict the loading of content from unauthorized sources and reduce the risk of XSS attacks and other malicious activities.\n\n### Risks\n\nFailure to set the Content Security Policy (CSP) header exposes your website or application to various security risks:\n\n1. **Cross-Site Scripting (XSS) attacks:** Without a proper CSP, attackers can inject malicious scripts into your web pages, leading to XSS attacks. These attacks can result in the theft of sensitive user information, session hijacking, or defacement of your website.\n\n2. **Data injection attacks:** Attackers can inject malicious data into your website or application, leading to data corruption, unauthorized access, or the execution of arbitrary code.\n\n3. **Malware distribution:** Without a CSP, attackers can load and execute malicious files on your website, leading to the distribution of malware to your users.\n\n4. **Site defacement:** Attackers can modify the appearance or content of your website, damaging your brand reputation and causing user distrust.\n\nBy implementing a proper Content Security Policy, you can significantly reduce the risk of these security threats and protect your website or application from potential attacks.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/Security/CSP/Introducing_Content_Security_Policy",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+        "http://www.w3.org/TR/CSP/",
+        "http://w3c.github.io/webappsec/specs/content-security-policy/csp-specification.dev.html",
+        "http://www.html5rocks.com/en/tutorials/security/content-security-policy/",
+        "http://caniuse.com/#feat=contentsecuritypolicy",
+        "http://content-security-policy.com/"
+      ],
+      "total_paths": 10,
+      "paths": [
+        {
+          "uri_id": "34837733",
+          "finding_hash": "2d82b792c0807af9de0fe5ca47000b356d70ee77791743b65ac7560d9b2596c2",
+          "method": "GET",
+          "uri": "",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837725",
+          "finding_hash": "a5f96f1f739475cdb4b325e7693854b1e270b2c8162e0948264b5bb93cb1e706",
+          "method": "GET",
+          "uri": "/",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837718",
+          "finding_hash": "a4db0ee685ef8ac227352e46e02a3f9ab858d975f97947c666b9441b5b6ae9c7",
+          "method": "GET",
+          "uri": "/agb",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/agb\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /agb HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837740",
+          "finding_hash": "0c35d0377793975e638857dba69bfce376b1fca4a81f77b4017115906834a8dc",
+          "method": "GET",
+          "uri": "/cookies",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/cookies\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /cookies HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837735",
+          "finding_hash": "6072b3132258fd20b754659614137252a6e9cd9b3270103eb75ae13bc6e88198",
+          "method": "GET",
+          "uri": "/datenschutz",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/datenschutz\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /datenschutz HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837731",
+          "finding_hash": "558af0315c05e8e4c340a940d5bd2c989964e53bb8bac64fc60b93a519131442",
+          "method": "GET",
+          "uri": "/forgot-password",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/forgot-password\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /forgot-password HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837730",
+          "finding_hash": "e7a9acedfeabfaa75d83e9d9b00491228c88868f0ac976189546e70c9c195e28",
+          "method": "GET",
+          "uri": "/impressum",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/impressum\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /impressum HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837726",
+          "finding_hash": "59bfefab09aab19cf8fba2dc2113fbfc9aa47199ee4710cd3374541ec54d0f81",
+          "method": "GET",
+          "uri": "/login",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/login\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /login HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837738",
+          "finding_hash": "39a4573a3510e5236199bd2f9ee63f413462d584267645d665ea041988239019",
+          "method": "GET",
+          "uri": "/robots.txt",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/robots.txt\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /robots.txt HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837732",
+          "finding_hash": "3d8d96cae1f6bfb189fa65d7dcf876dee60bf551633bb46fdf7b40122ceeeab0",
+          "method": "GET",
+          "uri": "/signup",
+          "status": "UNKNOWN",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/signup\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /signup HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        }
+      ]
+    },
+    {
+      "plugin_id": "10021",
+      "plugin_name": "X-Content-Type-Options Header Missing",
+      "severity": "Low",
+      "cwe_id": "693",
+      "description": "### Remediation\n\nTo fix this vulnerability, the X-Content-Type-Options header should be set to 'nosniff'. This will prevent older versions of Internet Explorer and Chrome from performing MIME-sniffing on the response body. \n\nTo set the X-Content-Type-Options header to 'nosniff', you can add the following configuration to your web server:\n\n```apache\n<IfModule mod_headers.c>\n    Header set X-Content-Type-Options \"nosniff\"\n</IfModule>\n```\n\nIf you are using a different web server, refer to its documentation for the specific configuration syntax.\n\n### About\n\nThe X-Content-Type-Options header is a security feature that helps prevent MIME-sniffing attacks. When this header is set to 'nosniff', it instructs the browser to strictly interpret the content type specified in the response headers and not perform any MIME-sniffing. This ensures that the response body is displayed as the intended content type and not interpreted as something else.\n\nWithout the X-Content-Type-Options header set to 'nosniff', older versions of Internet Explorer and Chrome may perform MIME-sniffing on the response body. This means that they may ignore the declared content type and try to guess the content type based on the actual content. This can lead to security vulnerabilities, as the browser may interpret and display the response body as a different content type, potentially exposing sensitive information or executing malicious code.\n\n### Risks\n\nIf the X-Content-Type-Options header is missing or not set to 'nosniff', there are several risks:\n\n1. **MIME-sniffing attacks:** Older versions of Internet Explorer and Chrome may perform MIME-sniffing on the response body, potentially causing it to be interpreted and displayed as a content type other than the declared content type. This can lead to security vulnerabilities and expose sensitive information.\n\n2. **Content type misinterpretation:** Without the X-Content-Type-Options header set to 'nosniff', the browser may interpret the response body as a different content type than intended. This can result in the incorrect rendering of the content or the execution of malicious code.\n\n3. **Compatibility issues:** Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing. However, if the declared content type is incorrect or missing, it may still lead to compatibility issues with Firefox and other browsers that follow the same behavior.",
+      "category": "Information Leakage",
+      "references": [
+        "http://msdn.microsoft.com/en-us/library/ie/gg622941%28v=vs.85%29.aspx",
+        "https://www.owasp.org/index.php/List_of_useful_HTTP_headers"
+      ],
+      "total_paths": 10,
+      "paths": [
+        {
+          "uri_id": "34837746",
+          "finding_hash": "8016aac3037d68436ba3510cab7603d119a07918d9b98f82f6e1c004f1f2228a",
+          "method": "GET",
+          "uri": "",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837741",
+          "finding_hash": "0c6a6ac36309586d7da719407410cdeaaed9242cf62308fecb8949765e4c40a5",
+          "method": "GET",
+          "uri": "/",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET / HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837713",
+          "finding_hash": "bfb93768f0db276479a6326e1d025d913316b49a78e551fa21b5ed71246c1c71",
+          "method": "GET",
+          "uri": "/@vite/client",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/@vite/client\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\" -H \"referer: http://localhost:5173/sitemap.xml\"",
+          "request": {
+            "headers": "GET /@vite/client HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\nreferer: http://localhost:5173/sitemap.xml\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/javascript\r\nCache-Control: no-cache\r\nEtag: W/\"9667-9uXMxcnNwerhmgDmt4bDLNXUi6I\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 204098\r\n\r\n",
+            "body": "import \"/node_modules/vite/dist/client/env.mjs\";\n//#region \\0@oxc-project+runtime@0.140.0/helpers/esm/typeof.js\nfunction _typeof(o) {\n\t\"@babel/helpers - typeof\";\n\treturn _typeof = \"function\" == typeof Symbol && \"symbol\" == typeof Symbol.iterator ? function(o) {\n\t\treturn typeof o;\n\t} : function(o) {\n\t\treturn o && \"function\" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? \"symbol\" : typeof o;\n\t}, _typeof(o);\n}\n//#endregion\n//#region \\0@oxc-project+runtime@0.140.0/helpers/esm/toPrimitive.js\nfunction toPrimitive(t, r) {\n\tif (\"object\" != _typeof(t) || !t) return t;\n\tvar e = t[Symbol.toPrimitive];\n\tif (void 0 !== e) {\n\t\tvar i = e.call(t, r || \"default\");\n\t\tif (\"object\" != _typeof(i)) return i;\n\t\tthrow new TypeError(\"@@toPrimitive must return a primitive value.\");\n\t}\n\treturn (\"string\" === r ? String : Number)(t);\n}\n//#endregion\n//#region \\0@oxc-project+runtime@0.140.0/helpers/esm/toPropertyKey.js\nfunction toPropertyKey(t) {\n\tvar i = toPrimitive(t, \"string\");\n\treturn \"symbol\" == _typeof(i) ? i : i + \"\";\n}\n//#endregion\n//#region \\0@oxc-project+runtime@0.140.0/helpers/esm/defineProperty.js\nfunction _defineProperty(e, r, t) {\n\treturn (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {\n\t\tvalue: t,\n\t\tenumerable: !0,\n\t\tconfigurable: !0,\n\t\twritable: !0\n\t}) : e[r] = t, e;\n}\n//#endregion\n//#region src/shared/hmr.ts\nvar HMRContext = class {\n\tconstructor(hmrClient, ownerPath) {\n\t\tthis.hmrClient = hmrClient;\n\t\tthis.ownerPath = ownerPath;\n\t\t_defineProperty(this, \"newListeners\", void 0);\n\t\tif (!hmrClient.dataMap.has(ownerPath)) hmrClient.dataMap.set(ownerPath, {});\n\t\tconst mod = hmrClient.hotModulesMap.get(ownerPath);\n\t\tif (mod) mod.callbacks = [];\n\t\tconst staleListeners = hmrClient.ctxToListenersMap.get(ownerPath);\n\t\tif (staleListeners) for (const [event, staleFns] of staleListeners) {\n\t\t\tconst listeners = hmrClient.customListenersMap.get(event);\n\t\t\tif (listeners) hmrClient.customListenersMap.set(event, listeners.filter((l) => !staleFns.includes(l)));\n\t\t}\n\t\tthis.newListeners = /* @__PURE__ */ new Map();\n\t\thmrClient.ctxToListenersMap.set(ownerPath, this.newListeners);\n\t}\n\tget data() {\n\t\treturn this.hmrClient.dataMap.get(this.ownerPath);\n\t}\n\taccept(deps, callback) {\n\t\tif (typeof deps === \"function\" || !deps) this.acceptDeps([this.ownerPath], ([mod]) => deps?.(mod));\n\t\telse if (typeof deps === \"string\") this.acceptDeps([deps], ([mod]) => callback?.(mod));\n\t\telse if (Array.isArray(deps)) this.acceptDeps(deps, callback);\n\t\telse throw new Error(`invalid hot.accept() usage.`);\n\t}\n\tacceptExports(_, callback) {\n\t\tthis.acceptDeps([this.ownerPath], ([mod]) => callback?.(mod));\n\t}\n\tdispose(cb) {\n\t\tthis.hmrClient.disposeMap.set(this.ownerPath, cb);\n\t}\n\tprune(cb) {\n\t\tthis.hmrClient.pruneMap.set(this.ownerPath, cb);\n\t}\n\tdecline() {}\n\tinvalidate(message) {\n\t\tconst firstInvalidatedBy = this.hmrClient.currentFirstInvalidatedBy ?? this.ownerPath;\n\t\tthis.hmrClient.notifyListeners(\"vite:invalidate\", {\n\t\t\tpath: this.ownerPath,\n\t\t\tmessage,\n\t\t\tfirstInvalidatedBy\n\t\t});\n\t\tthis.send(\"vite:invalidate\", {\n\t\t\tpath: this.ownerPath,\n\t\t\tmessage,\n\t\t\tfirstInvalidatedBy\n\t\t});\n\t\tthis.hmrClient.logger.debug(`invalidate ${this.ownerPath}${message ? `: ${message}` : \"\"}`);\n\t}\n\ton(event, cb) {\n\t\tconst addToMap = (map) => {\n\t\t\tconst existing = map.get(event) || [];\n\t\t\texisting.push(cb);\n\t\t\tmap.set(event, existing);\n\t\t};\n\t\taddToMap(this.hmrClient.customListenersMap);\n\t\taddToMap(this.newListeners);\n\t}\n\toff(event, cb) {\n\t\tconst removeFromMap = (map) => {\n\t\t\tconst existing = map.get(event);\n\t\t\tif (existing === void 0) return;\n\t\t\tconst pruned = existing.filter((l) => l !== cb);\n\t\t\tif (pruned.length === 0) {\n\t\t\t\tmap.delete(event);\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tmap.set(event, pruned);\n\t\t};\n\t\tremoveFromMap(this.hmrClient.customListenersMap);\n\t\tremoveFromMap(this.newListeners);\n\t}\n\tsend(event, data) {\n\t\tthis.hmrClient.send({\n\t\t\ttype: \"custom\",\n\t\t\tevent,\n\t\t\tdata\n\t\t});\n\t}\n\tacceptDeps(deps, callback = () => {}) {\n\t\tconst mod = this.hmrClient.hotModulesMap.get(this.ownerPath) || {\n\t\t\tid: this.ownerPath,\n\t\t\tcallbacks: []\n\t\t};\n\t\tmod.callbacks.push({\n\t\t\tdeps,\n\t\t\tfn: callback\n\t\t});\n\t\tthis.hmrClient.hotModulesMap.set(this.ownerPath, mod);\n\t}\n};\nvar HMRClient = class {\n\tconstructor(logger, transport, importUpdatedModule) {\n\t\tthis.logger = logger;\n\t\tthis.transport = transport;\n\t\tthis.importUpdatedModule = importUpdatedModule;\n\t\t_defineProperty(this, \"hotModulesMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"disposeMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"pruneMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"dataMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"customListenersMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"ctxToListenersMap\", /* @__PURE__ */ new Map());\n\t\t_defineProperty(this, \"currentFirstInvalidatedBy\", void 0);\n\t\t_defineProperty(this, \"updateQueue\", []);\n\t\t_defineProperty(this, \"pendingUpdateQueue\", false);\n\t}\n\tasync notifyListeners(event, data) {\n\t\tconst cbs = this.customListenersMap.get(event);\n\t\tif (cbs) await Promise.allSettled(cbs.map((cb) => cb(data)));\n\t}\n\tsend(payload) {\n\t\tthis.transport.send(payload).catch((err) => {\n\t\t\tthis.logger.error(err);\n\t\t});\n\t}\n\tclear() {\n\t\tthis.hotModulesMap.clear();\n\t\tthis.disposeMap.clear();\n\t\tthis.pruneMap.clear();\n\t\tthis.dataMap.clear();\n\t\tthis.customListenersMap.clear();\n\t\tthis.ctxToListenersMap.clear();\n\t}\n\tasync prunePaths(paths) {\n\t\ttry {\n\t\t\tawait Promise.all(paths.map((path) => {\n\t\t\t\tconst disposer = this.disposeMap.get(path);\n\t\t\t\tif (disposer) return disposer(this.dataMap.get(path));\n\t\t\t}));\n\t\t\tawait Promise.all(paths.map((path) => {\n\t\t\t\tconst fn = this.pruneMap.get(path);\n\t\t\t\tif (fn) return fn(this.dataMap.get(path));\n\t\t\t}));\n\t\t} finally {\n\t\t\tpaths.forEach((path) => this.dataMap.delete(path));\n\t\t}\n\t}\n\twarnFailedUpdate(err, path) {\n\t\tif (!(err instanceof Error) || !err.message.includes(\"fetch\")) this.logger.error(err);\n\t\tthis.logger.error(`Failed to reload ${path}. This could be due to syntax errors or importing non-existent modules. (see errors above)`);\n\t}\n\t/**\n\t* buffer multiple hot updates triggered by the same src change\n\t* so that they are invoked in the same order they were sent.\n\t* (otherwise the order may be inconsistent because of the http request round trip)\n\t*/\n\tasync queueUpdate(payload) {\n\t\tthis.updateQueue.push(this.fetchUpdate(payload));\n\t\tif (!this.pendingUpdateQueue) {\n\t\t\tthis.pendingUpdateQueue = true;\n\t\t\tawait Promise.resolve();\n\t\t\tthis.pendingUpdateQueue = false;\n\t\t\tconst loading = [...this.updateQueue];\n\t\t\tthis.updateQueue = [];\n\t\t\t(await Promise.all(loading)).forEach((fn) => fn && fn());\n\t\t}\n\t}\n\tasync fetchUpdate(update) {\n\t\tconst { path, acceptedPath, firstInvalidatedBy } = update;\n\t\tconst mod = this.hotModulesMap.get(path);\n\t\tif (!mod) return;\n\t\tlet fetchedModule;\n\t\tconst isSelfUpdate = path === acceptedPath;\n\t\tconst qualifiedCallbacks = mod.callbacks.filter(({ deps }) => deps.includes(acceptedPath));\n\t\tif (isSelfUpdate || qualifiedCallbacks.length > 0) {\n\t\t\tconst disposer = this.disposeMap.get(acceptedPath);\n\t\t\tif (disposer) await disposer(this.dataMap.get(acceptedPath));\n\t\t\ttry {\n\t\t\t\tfetchedModule = await this.importUpdatedModule(update);\n\t\t\t} catch (e) {\n\t\t\t\tthis.warnFailedUpdate(e, acceptedPath);\n\t\t\t}\n\t\t}\n\t\treturn () => {\n\t\t\ttry {\n\t\t\t\tthis.currentFirstInvalidatedBy = firstInvalidatedBy;\n\t\t\t\tfor (const { deps, fn } of qualifiedCallbacks) fn(deps.map((dep) => dep === acceptedPath ? fetchedModule : void 0));\n\t\t\t\tconst loggedPath = isSelfUpdate ? path : `${acceptedPath} via ${path}`;\n\t\t\t\tthis.logger.debug(`hot updated: ${loggedPath}`);\n\t\t\t} finally {\n\t\t\t\tthis.currentFirstInvalidatedBy = void 0;\n\t\t\t}\n\t\t};\n\t}\n};\n//#endregion\n//#region ../../node_modules/.pnpm/nanoid@5.1.16/node_modules/nanoid/non-secure/index.js\nlet urlAlphabet = \"useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict\";\nlet nanoid = (size = 21) => {\n\tlet id = \"\";\n\tlet i = size | 0;\n\twhile (i-- > 0) id += urlAlphabet[Math.random() * 64 | 0];\n\treturn id;\n};\n//#endregion\n//#region src/shared/constants.ts\nlet SOURCEMAPPING_URL = \"sourceMa\";\nSOURCEMAPPING_URL += \"ppingURL\";\ntypeof process !== \"undefined\" && process.platform;\n(async function() {}).constructor;\nfunction promiseWithResolvers() {\n\tlet resolve;\n\tlet reject;\n\treturn {\n\t\tpromise: new Promise((_resolve, _reject) => {\n\t\t\tresolve = _resolve;\n\t\t\treject = _reject;\n\t\t}),\n\t\tresolve,\n\t\treject\n\t};\n}\n//#endregion\n//#region src/shared/moduleRunnerTransport.ts\nfunction reviveInvokeError(e) {\n\tconst error = new Error(e.message || \"Unknown invoke error\");\n\tObject.assign(error, e, { runnerError: /* @__PURE__ */ new Error(\"RunnerError\") });\n\treturn error;\n}\nconst createInvokeableTransport = (transport) => {\n\tif (transport.invoke) return {\n\t\t...transport,\n\t\tasync invoke(name, data) {\n\t\t\tconst result = await transport.invoke({\n\t\t\t\ttype: \"custom\",\n\t\t\t\tevent: \"vite:invoke\",\n\t\t\t\tdata: {\n\t\t\t\t\tid: \"send\",\n\t\t\t\t\tname,\n\t\t\t\t\tdata\n\t\t\t\t}\n\t\t\t});\n\t\t\tif (\"error\" in result) throw reviveInvokeError(result.error);\n\t\t\treturn result.result;\n\t\t}\n\t};\n\tif (!transport.send || !transport.connect) throw new Error(\"transport must implement send and connect when invoke is not implemented\");\n\tconst rpcPromises = /* @__PURE__ */ new Map();\n\treturn {\n\t\t...transport,\n\t\tconnect({ onMessage, onDisconnection }) {\n\t\t\treturn transport.connect({\n\t\t\t\tonMessage(payload) {\n\t\t\t\t\tif (payload.type === \"custom\" && payload.event === \"vite:invoke\") {\n\t\t\t\t\t\tconst data = payload.data;\n\t\t\t\t\t\tif (data.id.startsWith(\"response:\")) {\n\t\t\t\t\t\t\tconst invokeId = data.id.slice(9);\n\t\t\t\t\t\t\tconst promise = rpcPromises.get(invokeId);\n\t\t\t\t\t\t\tif (!promise) return;\n\t\t\t\t\t\t\tif (promise.timeoutId) clearTimeout(promise.timeoutId);\n\t\t\t\t\t\t\trpcPromises.delete(invokeId);\n\t\t\t\t\t\t\tconst { error, result } = data.data;\n\t\t\t\t\t\t\tif (error) promise.reject(error);\n\t\t\t\t\t\t\telse promise.resolve(result);\n\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tonMessage(payload);\n\t\t\t\t},\n\t\t\t\tonDisconnection\n\t\t\t});\n\t\t},\n\t\tdisconnect() {\n\t\t\trpcPromises.forEach((promise) => {\n\t\t\t\tpromise.reject(/* @__PURE__ */ new Error(`transport was disconnected, cannot call ${JSON.stringify(promise.name)}`));\n\t\t\t});\n\t\t\trpcPromises.clear();\n\t\t\treturn transport.disconnect?.();\n\t\t},\n\t\tsend(data) {\n\t\t\treturn transport.send(data);\n\t\t},\n\t\tasync invoke(name, data) {\n\t\t\tconst pro... [truncated, 204098 bytes total]",
+            "truncated": true
+          }
+        },
+        {
+          "uri_id": "34837736",
+          "finding_hash": "fad94d6d45241dcd29baa3515d84055b6dfbd1d0236236723eddeca8a58d9191",
+          "method": "GET",
+          "uri": "/agb",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/agb\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /agb HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837753",
+          "finding_hash": "d3f2e2147c82084f4309dda549d6a34d67ed27e12d36667a251b476da9a25657",
+          "method": "GET",
+          "uri": "/cookies",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/cookies\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /cookies HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837748",
+          "finding_hash": "00fca8cfbe110a1c57af315bd49e5bef134f603e3b3701db5de92e943007f94a",
+          "method": "GET",
+          "uri": "/datenschutz",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/datenschutz\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /datenschutz HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837702",
+          "finding_hash": "c7ca256c91fde8564c24066c1c13d411725264877737a7fb6a74958df2381fd9",
+          "method": "GET",
+          "uri": "/favicon.svg",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/favicon.svg\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\" -H \"referer: http://localhost:5173\"",
+          "request": {
+            "headers": "GET /favicon.svg HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\nreferer: http://localhost:5173\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Length: 9522\r\nContent-Type: image/svg+xml\r\nLast-Modified: Wed, 05 Aug 2026 21:33:00 GMT\r\nETag: W/\"9522-1785965580000\"\r\nCache-Control: no-cache\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\n\r\n",
+            "body": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"46\" fill=\"none\" viewBox=\"0 0 48 46\"><path fill=\"#863bff\" d=\"M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z\" style=\"fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1\"/><mask id=\"a\" width=\"48\" height=\"46\" x=\"0\" y=\"0\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><path fill=\"#000\" d=\"M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z\" style=\"fill:#000;fill-opacity:1\"/></mask><g mask=\"url(#a)\"><g filter=\"url(#b)\"><ellipse cx=\"5.508\" cy=\"14.704\" fill=\"#ede6ff\" rx=\"5.508\" ry=\"14.704\" style=\"fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1\" transform=\"matrix(.00324 1 1 -.00324 -4.47 31.516)\"/></g><g filter=\"url(#c)\"><ellipse cx=\"10.399\" cy=\"29.851\" fill=\"#ede6ff\" rx=\"10.399\" ry=\"29.851\" style=\"fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1\" transform=\"matrix(.00324 1 1 -.00324 -39.328 7.883)\"/></g><g filter=\"url(#d)\"><ellipse cx=\"5.508\" cy=\"30.487\" fill=\"#7e14ff\" rx=\"5.508\" ry=\"30.487\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(89.814 -25.913 -14.639)scale(1 -1)\"/></g><g filter=\"url(#e)\"><ellipse cx=\"5.508\" cy=\"30.599\" fill=\"#7e14ff\" rx=\"5.508\" ry=\"30.599\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(89.814 -32.644 -3.334)scale(1 -1)\"/></g><g filter=\"url(#f)\"><ellipse cx=\"5.508\" cy=\"30.599\" fill=\"#7e14ff\" rx=\"5.508\" ry=\"30.599\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"matrix(.00324 1 1 -.00324 -34.34 30.47)\"/></g><g filter=\"url(#g)\"><ellipse cx=\"14.072\" cy=\"22.078\" fill=\"#ede6ff\" rx=\"14.072\" ry=\"22.078\" style=\"fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1\" transform=\"rotate(93.35 24.506 48.493)scale(-1 1)\"/></g><g filter=\"url(#h)\"><ellipse cx=\"3.47\" cy=\"21.501\" fill=\"#7e14ff\" rx=\"3.47\" ry=\"21.501\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(89.009 28.708 47.59)scale(-1 1)\"/></g><g filter=\"url(#i)\"><ellipse cx=\"3.47\" cy=\"21.501\" fill=\"#7e14ff\" rx=\"3.47\" ry=\"21.501\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(89.009 28.708 47.59)scale(-1 1)\"/></g><g filter=\"url(#j)\"><ellipse cx=\".387\" cy=\"8.972\" fill=\"#7e14ff\" rx=\"4.407\" ry=\"29.108\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(39.51 .387 8.972)\"/></g><g filter=\"url(#k)\"><ellipse cx=\"47.523\" cy=\"-6.092\" fill=\"#7e14ff\" rx=\"4.407\" ry=\"29.108\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(37.892 47.523 -6.092)\"/></g><g filter=\"url(#l)\"><ellipse cx=\"41.412\" cy=\"6.333\" fill=\"#47bfff\" rx=\"5.971\" ry=\"9.665\" style=\"fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1\" transform=\"rotate(37.892 41.412 6.333)\"/></g><g filter=\"url(#m)\"><ellipse cx=\"-1.879\" cy=\"38.332\" fill=\"#7e14ff\" rx=\"4.407\" ry=\"29.108\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(37.892 -1.88 38.332)\"/></g><g filter=\"url(#n)\"><ellipse cx=\"-1.879\" cy=\"38.332\" fill=\"#7e14ff\" rx=\"4.407\" ry=\"29.108\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(37.892 -1.88 38.332)\"/></g><g filter=\"url(#o)\"><ellipse cx=\"35.651\" cy=\"29.907\" fill=\"#7e14ff\" rx=\"4.407\" ry=\"29.108\" style=\"fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1\" transform=\"rotate(37.892 35.651 29.907)\"/></g><g filter=\"url(#p)\"><ellipse cx=\"38.418\" cy=\"32.4\" fill=\"#47bfff\" rx=\"5.971\" ry=\"15.297\" style=\"fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1\" transform=\"rotate(37.892 38.418 32.4)\"/></g></g><defs><filter id=\"b\" width=\"60.045\" height=\"41.654\" x=\"-19.77\" y=\"16.149\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"7.659\"/></filter><filter id=\"c\" width=\"90.34\" height=\"51.437\" x=\"-54.613\" y=\"-7.533\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"7.659\"/></filter><filter id=\"d\" width=\"79.355\" height=\"29.4\" x=\"-49.64\" y=\"2.03\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"e\" width=\"79.579\" height=\"29.4\" x=\"-45.045\" y=\"20.029\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"f\" width=\"79.579\" height=\"29.4\" x=\"-43.513\" y=\"21.178\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"g\" width=\"74.749\" height=\"58.852\" x=\"15.756\" y=\"-17.901\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"7.659\"/></filter><filter id=\"h\" width=\"61.377\" height=\"25.362\" x=\"23.548\" y=\"2.284\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"i\" width=\"61.377\" height=\"25.362\" x=\"23.548\" y=\"2.284\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"j\" width=\"56.045\" height=\"63.649\" x=\"-27.636\" y=\"-22.853\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"k\" width=\"54.814\" height=\"64.646\" x=\"20.116\" y=\"-38.415\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"l\" width=\"33.541\" height=\"35.313\" x=\"24.641\" y=\"-11.323\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"m\" width=\"54.814\" height=\"64.646\" x=\"-29.286\" y=\"6.009\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"n\" width=\"54.814\" height=\"64.646\" x=\"-29.286\" y=\"6.009\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"o\" width=\"54.814\" height=\"64.646\" x=\"8.244\" y=\"-2.416\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter><filter id=\"p\" width=\"39.409\" height=\"43.623\" x=\"18.713\" y=\"10.588\" color-interpolation-filters=\"sRGB\" filterUnits=\"userSpaceOnUse\"><feFlood flood-opacity=\"0\" result=\"BackgroundImageFix\"/><feBlend in=\"SourceGraphic\" in2=\"BackgroundImageFix\" result=\"shape\"/><feGaussianBlur result=\"effect1_foregroundBlur_2002_17158\" stdDeviation=\"4.596\"/></filter></defs></svg>"
+          }
+        },
+        {
+          "uri_id": "34837744",
+          "finding_hash": "bc544339194a33a652f98d17363df4e03be5a199b8f50043ec45b40f84d686cf",
+          "method": "GET",
+          "uri": "/forgot-password",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/forgot-password\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /forgot-password HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837743",
+          "finding_hash": "899e77d2c1ab172c99c628b84dca691927eb88eba7e17b9c000bbf77f236a746",
+          "method": "GET",
+          "uri": "/impressum",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/impressum\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /impressum HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        },
+        {
+          "uri_id": "34837742",
+          "finding_hash": "5dab3933d0e6c4adf4103ceeda69f1cd2dcde684c6eb403bf16dbec72ab69af0",
+          "method": "GET",
+          "uri": "/login",
+          "status": "UNKNOWN",
+          "param": "x-content-type-options",
+          "other_info": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses.",
+          "validation_command": "curl -v -X GET \"http://localhost:5173/login\" -H \"host: localhost:5173\" -H \"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\" -H \"pragma: no-cache\" -H \"cache-control: no-cache\"",
+          "request": {
+            "headers": "GET /login HTTP/1.1\r\nhost: localhost:5173\r\nuser-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36\r\npragma: no-cache\r\ncache-control: no-cache\r\n\r\n"
+          },
+          "response": {
+            "headers": "HTTP/1.1 200 OK\r\nVary: Origin\r\nContent-Type: text/html\r\nCache-Control: no-cache\r\nEtag: W/\"285-sZ3cWhly1yhZgoROZyNBTgGth4E\"\r\nDate: Mon, 10 Aug 2026 13:39:11 GMT\r\nConnection: keep-alive\r\nKeep-Alive: timeout=5\r\nContent-Length: 645\r\n\r\n",
+            "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FRBacktest ÔÇö Trading Replay Platform</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-08-10T13:40:15.388378400+00:00",
+    "hawkop_version": "0.11.12",
+    "api_calls_made": 37,
+    "fetch_duration_ms": 4131,
+    "bodies_truncated": true
+  }
+}

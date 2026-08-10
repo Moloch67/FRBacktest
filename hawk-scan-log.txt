@@ -1,0 +1,10 @@
+﻿ Authenticating to platform
+ Parsing configuration files
+                                                                                                                                                                                                       
+
+Scanner Configuration Error: No supported browser detected. HawkScan supports Chrome and Firefox.
+
+Documentation
+https://docs.stackhawk.com/hawkscan
+https://docs.stackhawk.com/hawkscan/configuration
+

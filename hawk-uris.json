@@ -1,0 +1,31 @@
+﻿{
+  "graphqlOperations": [],
+  "jsonrpcMethods": [],
+  "scanId": "d095f3e5-53cf-4119-b098-95cb1c86a9e8",
+  "sources": {
+    "graphql": false,
+    "jsonrpc": false,
+    "uris": true
+  },
+  "uris": [
+    "http://localhost:5173/",
+    "http://localhost:5173/@vite",
+    "http://localhost:5173/@vite/client",
+    "http://localhost:5173/agb",
+    "http://localhost:5173/cookies",
+    "http://localhost:5173/datenschutz",
+    "http://localhost:5173/favicon.svg",
+    "http://localhost:5173/forgot-password",
+    "http://localhost:5173/impressum",
+    "http://localhost:5173/login",
+    "http://localhost:5173/robots.txt",
+    "http://localhost:5173/signup",
+    "http://localhost:5173/sitemap.xml",
+    "http://localhost:5173/src",
+    "http://localhost:5173/src/data",
+    "http://localhost:5173/src/data/instruments.ts",
+    "http://localhost:5173/src/data/loadCandles.ts",
+    "http://localhost:5173/src/main.tsx",
+    "http://localhost:5173/widerruf"
+  ]
+}
