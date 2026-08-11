@@ -107,7 +107,7 @@ export function analyze(entries: JournalEntry[]): Insight[] {
       id: 'tag',
       tone: 'bad',
       title: `"${t.label}" is your most expensive habit`,
-      body: `${t.list.length} trades tagged ${t.label} for ${netPnL(t.list) < 0 ? 'âˆ’' : ''}$${Math.abs(netPnL(t.list)).toFixed(0)}. The fix isn't a better strategy â€” it's not doing this.`,
+      body: `${t.list.length} trades tagged ${t.label} for ${netPnL(t.list) < 0 ? '−' : ''}$${Math.abs(netPnL(t.list)).toFixed(0)}. The fix isn't a better strategy — it's not doing this.`,
     })
   }
 
@@ -137,14 +137,14 @@ export function analyze(entries: JournalEntry[]): Insight[] {
         id: 'afterWin',
         tone: 'bad',
         title: `Wins make you sloppy`,
-        body: `${afterWin.length} trades straight after a winner: ${afterWR.toFixed(0)}% win rate, vs ${overallWR.toFixed(0)}% overall. Classic overtrading after green â€” a cooldown rule might be worth more than any indicator.`,
+        body: `${afterWin.length} trades straight after a winner: ${afterWR.toFixed(0)}% win rate, vs ${overallWR.toFixed(0)}% overall. Classic overtrading after green — a cooldown rule might be worth more than any indicator.`,
       })
     } else if (afterWR > overallWR + 8) {
       out.push({
         id: 'afterWin',
         tone: 'good',
         title: `Wins prime you`,
-        body: `${afterWin.length} trades straight after a winner: ${afterWR.toFixed(0)}% win rate, vs ${overallWR.toFixed(0)}% overall. You trade better in flow â€” the data says keep going after green.`,
+        body: `${afterWin.length} trades straight after a winner: ${afterWR.toFixed(0)}% win rate, vs ${overallWR.toFixed(0)}% overall. You trade better in flow — the data says keep going after green.`,
       })
     }
   }
@@ -160,7 +160,7 @@ export function analyze(entries: JournalEntry[]): Insight[] {
       id: 'lossRun',
       tone: 'bad',
       title: `You're ${run} losses deep right now`,
-      body: `The last ${run} trades closed negative. After two in a row, the third is usually a revenge trade â€” if this run ends here, treat the next entry as a small, pre-planned test, not a recovery mission.`,
+      body: `The last ${run} trades closed negative. After two in a row, the third is usually a revenge trade — if this run ends here, treat the next entry as a small, pre-planned test, not a recovery mission.`,
     })
   }
 
@@ -182,7 +182,7 @@ export function analyze(entries: JournalEntry[]): Insight[] {
       id: 'unannotated',
       tone: 'neutral',
       title: `${((unannotated.length / n) * 100).toFixed(0)}% of trades have no write-up`,
-      body: `Open the ${unannotated.length} unannotated trades and tag the setup + one mistake tag. Pattern detection needs labels â€” untagged trades are invisible to analysis.`,
+      body: `Open the ${unannotated.length} unannotated trades and tag the setup + one mistake tag. Pattern detection needs labels — untagged trades are invisible to analysis.`,
     })
   }
 
@@ -193,7 +193,7 @@ export function analyze(entries: JournalEntry[]): Insight[] {
       id: 'worstTrade',
       tone: 'bad',
       title: `Worst trade: ${worstTrade.symbol} ${worstTrade.direction}`,
-      body: `${(worstTrade.r_multiple ?? 0).toFixed(2)}R â€” that's a blown stop or an oversized position, not a normal loss. A single trade costing this much is a risk-management event.`,
+      body: `${(worstTrade.r_multiple ?? 0).toFixed(2)}R — that's a blown stop or an oversized position, not a normal loss. A single trade costing this much is a risk-management event.`,
     })
   }
 

@@ -5,7 +5,7 @@ import { usePlan } from '../store/authStore'
 import { useNotificationStore } from '../store/notificationStore'
 import { planConfig, hasFeature } from '../config/plans'
 import { breakdownBy, summarise } from '../utils/journalStats'
-import { formatCurrency, formatDate } from '../utils/format'
+import { formatCurrency, formatDate, formatNumber } from '../utils/format'
 import { exportJournalCsv } from '../utils/export'
 import JournalEntryDrawer from '../components/Journal/JournalEntryDrawer'
 import MonteCarloPanel from '../components/Journal/MonteCarloPanel'
@@ -172,7 +172,7 @@ export default function JournalPage() {
             />
             <Stat
               label="Profit factor"
-              value={Number.isFinite(stats.profitFactor) ? stats.profitFactor.toFixed(2) : '∞'}
+              value={formatNumber(stats.profitFactor)}
               tone={stats.profitFactor >= 1 ? 'good' : 'bad'}
             />
             <Stat label="Best / worst" value={`${stats.bestR.toFixed(1)}R / ${stats.worstR.toFixed(1)}R`} />

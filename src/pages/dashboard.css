@@ -1,0 +1,200 @@
+/* Dashboard PREVIEW concept (/dashboard-preview) — non-destructive, isolated.
+   Premium trader-terminal styling: dense, gradient accents, mono numbers.
+   Every selector is .dpv-scoped so it cannot affect the live dashboard. */
+.dpv {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4px 4px 40px;
+}
+/* Block flow with margin spacing — NOT a flex column, which would let
+   .main-content's height constrain and shrink the children (the streak strip
+   collapsed to 2px that way). */
+.dpv > * + * {
+  margin-top: 16px;
+}
+
+/* Hero */
+.dpv-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  min-height: 132px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(91, 140, 245, 0.14), transparent 55%),
+    radial-gradient(120% 160% at 100% 0%, rgba(63, 185, 80, 0.10), transparent 50%),
+    var(--bg-secondary);
+  overflow: hidden;
+}
+.dpv-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.dpv-hero-main { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
+.dpv-hero-greet { font-size: var(--fs-sm); color: var(--text-secondary); font-weight: 500; }
+.dpv-hero-equity { display: flex; align-items: center; gap: 12px; }
+.dpv-hero-value { font-size: 40px; font-weight: 700; letter-spacing: -1px; line-height: 1.05; }
+.dpv-hero-value.neg { color: var(--accent-red); }
+.dpv-hero-sub { font-size: var(--fs-xs); color: var(--text-muted); }
+.dpv-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px;
+  font-size: var(--fs-xs); font-weight: 600;
+}
+.dpv-chip.up { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
+.dpv-chip.down { color: var(--accent-red); background: rgba(229, 72, 77, 0.12); }
+.dpv-hero-side { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.dpv-spark { width: 190px; height: 48px; display: block; }
+.dpv-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px; border: none; border-radius: 10px;
+  background: linear-gradient(180deg, #6d99f7, var(--accent-blue));
+  color: #fff; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(91, 140, 245, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.dpv-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(91, 140, 245, 0.45); }
+
+/* KPI row */
+.dpv-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dpv-kpi {
+  position: relative;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.dpv-kpi::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+}
+.dpv-kpi.up::before { background: linear-gradient(var(--accent-green), transparent); }
+.dpv-kpi.down::before { background: linear-gradient(var(--accent-red), transparent); }
+.dpv-kpi-top { display: flex; align-items: center; gap: 8px; }
+.dpv-kpi-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--bg-tertiary); color: var(--text-secondary);
+}
+.dpv-kpi-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.dpv-kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+.dpv-kpi-delta { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-xs); font-weight: 600; }
+.dpv-kpi-delta.up { color: var(--accent-green); }
+.dpv-kpi-delta.down { color: var(--accent-red); }
+.dpv-kpi-sub { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* Challenge empty state */
+.dpv-challenge-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Grids — align-items:stretch (default) keeps both columns equal height */
+.dpv-grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; }
+.dpv-grid-2 { grid-template-columns: 1fr 1fr; }
+/* Uniform panel heights so the columns line up on a shared baseline */
+.dpv-kpi { min-height: 98px; }
+.dpv-equity, .dpv-challenge { min-height: 330px; }
+.dpv-grid-2 .dpv-panel { min-height: 216px; }
+.dpv-panel {
+  display: flex; flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+.dpv-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.dpv-panel-title { font-size: var(--fs-md); font-weight: 600; }
+.dpv-panel-meta { font-size: var(--fs-xs); color: var(--text-muted); }
+.dpv-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; }
+.dpv-badge.live { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
+
+.dpv-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--bg-tertiary); }
+.dpv-seg button {
+  border: none; background: transparent; color: var(--text-muted);
+  font-size: var(--fs-xs); font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.dpv-seg button.on { background: var(--bg-hover); color: var(--text-primary); }
+
+.dpv-chart { height: 240px; margin: 0 -4px; }
+
+/* Challenge ring */
+.dpv-challenge { align-items: center; }
+.dpv-ring { width: 150px; height: 150px; margin: 4px 0 14px; }
+.dpv-ring-track { fill: none; stroke: var(--bg-tertiary); stroke-width: 9; }
+.dpv-ring-value { fill: none; stroke: var(--accent-green); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 500ms ease; }
+.dpv-ring-pct { fill: var(--text-primary); font-size: 22px; font-weight: 700; text-anchor: middle; font-family: "SF Mono", "Consolas", monospace; }
+.dpv-ring-cap { fill: var(--text-muted); font-size: 8.5px; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.08em; }
+.dpv-rules { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.dpv-rule-top { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-secondary); margin-bottom: 5px; }
+.dpv-rule-track { height: 6px; border-radius: 999px; background: var(--bg-tertiary); overflow: hidden; }
+.dpv-rule-fill { height: 100%; border-radius: 999px; }
+.dpv-rule-fill.good { background: var(--accent-green); }
+.dpv-rule-fill.warn { background: var(--accent-orange); }
+.dpv-rule-cap { display: block; margin-top: 4px; font-size: 10px; color: var(--text-muted); }
+
+/* Edge bars */
+.dpv-edge { display: flex; flex-direction: column; gap: 12px; }
+.dpv-edge-row { display: grid; grid-template-columns: 130px 1fr 56px; align-items: center; gap: 12px; }
+.dpv-edge-name { font-size: var(--fs-sm); color: var(--text-secondary); }
+.dpv-edge-track { height: 8px; border-radius: 999px; background: var(--bg-tertiary); overflow: hidden; }
+.dpv-edge-fill { height: 100%; border-radius: 999px; }
+.dpv-edge-fill.pos { background: linear-gradient(90deg, rgba(63,185,80,0.5), var(--accent-green)); }
+.dpv-edge-fill.neg { background: linear-gradient(90deg, rgba(229,72,77,0.5), var(--accent-red)); }
+.dpv-edge-r { font-size: var(--fs-sm); font-weight: 600; text-align: right; }
+.dpv-edge-r.pos, .dpv-trade-r.pos, .dpv-trade-pnl.pos { color: var(--accent-green); }
+.dpv-edge-r.neg, .dpv-trade-r.neg, .dpv-trade-pnl.neg { color: var(--accent-red); }
+
+/* Recent trades */
+.dpv-trades { display: flex; flex-direction: column; }
+.dpv-trade { display: grid; grid-template-columns: 26px 1fr 56px 72px; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-color); }
+.dpv-trade:last-child { border-bottom: none; }
+.dpv-dir { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.dpv-dir.long { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
+.dpv-dir.short { color: var(--accent-red); background: rgba(229, 72, 77, 0.12); }
+.dpv-trade-sym { font-size: var(--fs-sm); font-weight: 500; }
+.dpv-trade-r { font-size: var(--fs-sm); text-align: right; color: var(--text-secondary); }
+.dpv-trade-pnl { font-size: var(--fs-sm); font-weight: 600; text-align: right; }
+
+/* Streak strip */
+.dpv-streak { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; overflow: hidden; }
+.dpv-streak-block { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-right: 1px solid var(--border-color); }
+.dpv-streak-block:last-child { border-right: none; }
+.dpv-streak-num { display: inline-flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.dpv-streak-num .icon { color: var(--accent-orange); }
+.dpv-streak-cap { font-size: var(--fs-xs); color: var(--text-muted); }
+.dpv-streak-bar { height: 5px; border-radius: 999px; background: var(--bg-tertiary); overflow: hidden; margin-top: 2px; }
+.dpv-streak-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue)); }
+
+.dpv-note { text-align: center; font-size: var(--fs-xs); color: var(--text-muted); margin-top: 6px; }
+
+@media (max-width: 1024px) {
+  .dpv-kpis { grid-template-columns: repeat(2, 1fr); }
+  .dpv-grid, .dpv-grid-2 { grid-template-columns: 1fr; }
+  .dpv-streak { grid-template-columns: repeat(2, 1fr); }
+  .dpv-streak-block { border-bottom: 1px solid var(--border-color); }
+}
+@media (max-width: 620px) {
+  .dpv-hero { flex-direction: column; }
+  .dpv-hero-side { align-items: flex-start; }
+  .dpv-hero-value { font-size: 32px; }
+  .dpv-kpis { grid-template-columns: 1fr; }
+}

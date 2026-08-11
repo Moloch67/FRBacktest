@@ -140,8 +140,8 @@ export default function AccountPage() {
           <div className="account-section">
             <h3>Cookie consent</h3>
             <p className="account-hint">
-              Status: {consent.decisionMade ? 'Entscheidung gespeichert' : 'Keine Entscheidung'}.
-              FRBacktest nutzt keine Tracking-Cookies.
+              Status: {consent.decisionMade ? 'Choice saved' : 'No choice made'}. FRBacktest uses no
+              tracking cookies.
             </p>
             <Link className="btn-secondary" to="/cookies">
               Manage cookie settings
@@ -150,10 +150,10 @@ export default function AccountPage() {
           <div className="account-section">
             <h3>Legal</h3>
             <div className="account-links">
-              <Link to="/impressum">Impressum</Link>
-              <Link to="/datenschutz">Datenschutzerklärung</Link>
-              <Link to="/agb">AGB</Link>
-              <Link to="/widerruf">Widerruf</Link>
+              <Link to="/legal-notice">Legal Notice</Link>
+              <Link to="/privacy">Privacy Policy</Link>
+              <Link to="/terms">Terms of Service</Link>
+              <Link to="/withdrawal">Withdrawal</Link>
             </div>
           </div>
         </section>

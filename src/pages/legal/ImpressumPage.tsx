@@ -3,9 +3,9 @@ import { appName, contactEmail, operatorName, operatorAddress, updatedAt } from 
 
 export default function ImpressumPage() {
   return (
-    <LegalLayout title="Impressum">
+    <LegalLayout title="Legal Notice">
       <section className="legal-section">
-        <h2>Angaben gemäß § 5 DDG</h2>
+        <h2>Operator</h2>
         <p>
           {appName}
           <br />
@@ -16,21 +16,21 @@ export default function ImpressumPage() {
       </section>
 
       <section className="legal-section">
-        <h2>Kontakt</h2>
+        <h2>Contact</h2>
         <p>
-          E-Mail: {contactEmail}
+          Email: {contactEmail}
           <br />
-          Telefon: [Telefonnummer, optional]
+          Phone: [phone number, optional]
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>Umsatzsteuer-Identifikationsnummer</h2>
-        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr. eintragen]</p>
+        <h2>VAT identification number</h2>
+        <p>VAT identification number: [enter VAT ID]</p>
       </section>
 
       <section className="legal-section">
-        <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <h2>Responsible for content</h2>
         <p>
           {operatorName}
           <br />
@@ -39,29 +39,29 @@ export default function ImpressumPage() {
       </section>
 
       <section className="legal-section">
-        <h2>Haftung für Inhalte</h2>
+        <h2>Liability for content</h2>
         <p>
-          Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
-          Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder
-          gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf
-          eine rechtswidrige Tätigkeit hinweisen. Die Nutzung von {appName} unterliegt den{' '}
-          <a href="/agb">Allgemeinen Geschäftsbedingungen</a>.
+          As a service provider, we are responsible for our own content on these pages under general
+          law. We are, however, not obliged to monitor transmitted or stored third-party information
+          or to investigate circumstances that indicate unlawful activity. Use of {appName} is
+          subject to the <a href="/terms">Terms of Service</a>.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>Hinweis auf externe Links</h2>
+        <h2>External links</h2>
         <p>
-          Diese Website enthält gegebenenfalls Links zu externen Websites Dritter, auf deren Inhalte
-          wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
-          Anbieter oder Betreiber der Seiten verantwortlich.
+          This website may contain links to external third-party websites over whose content we have
+          no control. The respective provider or operator of the linked pages is always responsible
+          for their content.
         </p>
       </section>
 
       <p className="legal-warn">
-        Vor dem Livegang auszufüllen: Betreibername, Adresse, Kontakt-E-Mail und ggf. USt-IdNr. in{' '}
-        <code>src/pages/legal/legalInfo.ts</code> sowie die Platzhalter in diesem Text ersetzen.
-        Stand: {updatedAt}.
+        Complete before going live: operator name, address, contact email, and VAT ID (if
+        applicable) in <code>src/pages/legal/legalInfo.ts</code>, plus the placeholders in this text.
+        Have these documents reviewed by a lawyer for your target jurisdiction. Last updated:{' '}
+        {updatedAt}.
       </p>
     </LegalLayout>
   )

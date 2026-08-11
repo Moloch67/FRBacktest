@@ -9,27 +9,27 @@ export default function CookieBanner() {
   if (decisionMade) return null
 
   return (
-    <div className="cookie-banner" role="dialog" aria-label="Cookie-Einwilligung">
+    <div className="cookie-banner" role="dialog" aria-label="Cookie consent">
       <div className="cookie-banner-text">
-        <strong>Ihre Privatsphäre</strong>
+        <strong>Your privacy</strong>
         <span>
-          FRBacktest speichert nur notwendige Daten in Ihrem Browser, solange Sie
-          nichts anderes wählen. Nur mit Ihrer Einwilligung setzen wir{' '}
-          <strong>Google Analytics</strong> (anonymisiert) zur Auswertung der
-          Besucherzahlen ein. Details in der{' '}
-          <Link to="/cookies">Cookie-Richtlinie</Link> und{' '}
-          <Link to="/datenschutz">Datenschutzerklärung</Link>.
+          FRBacktest only stores necessary data in your browser unless you choose
+          otherwise. Only with your consent do we use{' '}
+          <strong>Google Analytics</strong> (anonymized) to measure visitor
+          numbers. Details in our{' '}
+          <Link to="/cookies">Cookie Policy</Link> and{' '}
+          <Link to="/privacy">Privacy Policy</Link>.
         </span>
       </div>
       <div className="cookie-banner-actions">
         <Link className="btn-secondary" to="/cookies">
-          Details &amp; Einstellungen
+          Details &amp; settings
         </Link>
         <button className="btn-secondary" onClick={acceptNecessary}>
-          Nur notwendige
+          Necessary only
         </button>
         <button className="btn-primary" onClick={acceptAll}>
-          Alle akzeptieren
+          Accept all
         </button>
       </div>
     </div>

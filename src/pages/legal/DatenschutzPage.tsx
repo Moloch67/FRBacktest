@@ -3,129 +3,128 @@ import { appName, appUrl, contactEmail, operatorName, operatorAddress, updatedAt
 
 export default function DatenschutzPage() {
   return (
-    <LegalLayout title="Datenschutzerklärung">
+    <LegalLayout title="Privacy Policy">
       <section className="legal-section">
-        <h2>1. Verantwortlicher</h2>
+        <h2>1. Controller</h2>
         <p>
-          Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO):
+          Controller within the meaning of the General Data Protection Regulation (GDPR):
           <br />
           {operatorName}
           <br />
           {operatorAddress}
           <br />
-          E-Mail: {contactEmail}
+          Email: {contactEmail}
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>2. Überblick</h2>
+        <h2>2. Overview</h2>
         <p>
-          {appName} ist eine Backtesting-Simulationsumgebung für den Eigenbetrieb. Die Anwendung
-          wird über einen Browser ({appUrl}) bereitgestellt. Wir verarbeiten personenbezogene Daten
-          nur, soweit dies für die Bereitstellung der Funktionen erforderlich ist. Es findet keine
-          werbliche Profilbildung und kein Tracking über Seitenbesuche statt.
+          {appName} is a backtesting and simulation environment for personal use. The application is
+          delivered through a browser ({appUrl}). We only process personal data insofar as it is
+          necessary to provide the features. No advertising profiles are built and no cross-visit
+          tracking takes place.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>3. Verarbeitete Daten und Zwecke</h2>
+        <h2>3. Data processed and purposes</h2>
         <ul>
           <li>
-            <strong>Kontodaten</strong> (E-Mail-Adresse, Anzeigename): Bereitstellung des Kontos,
-            Anmeldung und Kommunikation (z.&nbsp;B. Passwort-Zurücksetzung). Rechtsgrundlage:
-            Art. 6 Abs. 1 lit. b DSGVO (Vertrag).
+            <strong>Account data</strong> (email address, display name): providing the account,
+            sign-in, and communication (e.g. password resets). Legal basis: Art. 6(1)(b) GDPR
+            (contract).
           </li>
           <li>
-            <strong>Inhaltsdaten</strong> (Journaleinträge, gespeicherte Replays/Sessions,
-            Challenge-Daten): Kernfunktionen der Anwendung, Speicherung bei Supabase.
-            Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+            <strong>Content data</strong> (journal entries, saved replays/sessions, challenge data):
+            core features of the application, stored with Supabase. Legal basis: Art. 6(1)(b) GDPR.
           </li>
           <li>
-            <strong>Lokale Daten im Browser</strong> (Spielstand, Benachrichtigungen, zuletzt
-            gewählte Scanner-Symbols, Einwilligungsstatus): ausschließlich im{' '}
-            <code>localStorage</code> des Endgeräts, siehe{' '}
-            <a href="/cookies">Cookie-Richtlinie</a>. Sie werden nicht an uns übertragen.
+            <strong>Local browser data</strong> (progress, notifications, most recently selected
+            scanner symbols, consent status): stored solely in the device&rsquo;s{' '}
+            <code>localStorage</code>, see the <a href="/cookies">Cookie Policy</a>. It is not
+            transmitted to us.
           </li>
           <li>
-            <strong>Zahlungsdaten</strong>: Aktuell werden keine Zahlungen verarbeitet. Sollten
-            kostenpflichtige Pläne eingeführt werden, erfolgt dies ausschließlich über einen
-            zertifizierten Zahlungsdienstleister (z.&nbsp;B. Stripe); Zahlungsdaten werden dann
-            direkt an diesen übertragen und nicht von uns gespeichert.
+            <strong>Payment data</strong>: no payments are processed at this time. Should paid plans
+            be introduced, this will be handled exclusively through a certified payment provider
+            (e.g. Stripe); payment data is then transmitted directly to that provider and not stored
+            by us.
           </li>
         </ul>
       </section>
 
       <section className="legal-section">
-        <h2>4. Auftragsverarbeitung (Hosting)</h2>
+        <h2>4. Processing on our behalf (hosting)</h2>
         <p>
-          Authentifizierung, Datenbank und Hosting der Anwendung erfolgen über Supabase, Inc., 970
-          West Broadway, Suite 500, Jackson, WY 83001, USA. Mit Supabase besteht ein Vertrag über
-          Auftragsverarbeitung (Art. 28 DSGVO). Supabase ist nach dem EU-US Data Privacy Framework
-          zertifiziert; Datenübermittlungen in die USA erfolgen auf dieser Grundlage (Angemessenheitsbeschluss
-          der EU-Kommission). Serverstandorte können außerhalb der EU liegen.
+          Authentication, database, and application hosting are provided by Supabase, Inc., 970 West
+          Broadway, Suite 500, Jackson, WY 83001, USA. A data processing agreement (Art. 28 GDPR) is
+          in place with Supabase. Supabase is certified under the EU-US Data Privacy Framework; data
+          transfers to the USA take place on this basis (adequacy decision of the EU Commission).
+          Server locations may be outside the EU.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>5. Speicherdauer</h2>
+        <h2>5. Retention period</h2>
         <p>
-          Kontodaten und Inhaltsdaten werden gespeichert, bis das Konto gelöscht wird. Eine Löschung
-          kann jederzeit über die Konto-Seite („Konto löschen“) selbst ausgelöst werden; dabei werden
-          alle zugehörigen Daten einschließlich der Authentifizierung unwiderruflich entfernt.
-          Sicherheitskopien von Supabase werden für maximal 30 Tage aufbewahrt. Lokale Browser-Daten
-          können Sie jederzeit über die Browser-Einstellungen löschen.
+          Account and content data are stored until the account is deleted. Deletion can be
+          triggered at any time from the Account page (&ldquo;Delete account&rdquo;); all associated
+          data, including authentication, is then irreversibly removed. Supabase backups are retained
+          for a maximum of 30 days. You can delete local browser data at any time through your
+          browser settings.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>6. Weitergabe an Dritte</h2>
+        <h2>6. Disclosure to third parties</h2>
         <p>
-          Eine Weitergabe erfolgt nur an den in Abschnitt 4 genannten Auftragsverarbeiter und an
-          Behörden, soweit wir gesetzlich dazu verpflichtet sind. Es findet kein Verkauf von Daten
-          und keine Übermittlung an Werbedienstleister statt.
+          Data is only shared with the processor named in section 4 and with authorities where we
+          are legally obliged to do so. No data is sold and none is transmitted to advertising
+          providers.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>7. Ihre Rechte</h2>
-        <p>Sie haben gegenüber uns folgende Rechte:</p>
+        <h2>7. Your rights</h2>
+        <p>You have the following rights:</p>
         <ul>
-          <li>Auskunft über verarbeitete Daten (Art. 15 DSGVO),</li>
-          <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO),</li>
-          <li>Löschung (Art. 17 DSGVO) — jederzeit auch direkt über die Konto-Seite,</li>
-          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
-          <li>Datenübertragbarkeit (Art. 20 DSGVO) — ein Export ist auf der Konto-Seite verfügbar,</li>
-          <li>Widerspruch (Art. 21 DSGVO),</li>
-          <li>Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO),</li>
+          <li>access to the data processed (Art. 15 GDPR),</li>
+          <li>rectification of inaccurate data (Art. 16 GDPR),</li>
+          <li>erasure (Art. 17 GDPR) — also available at any time from the Account page,</li>
+          <li>restriction of processing (Art. 18 GDPR),</li>
+          <li>data portability (Art. 20 GDPR) — an export is available on the Account page,</li>
+          <li>objection (Art. 21 GDPR),</li>
+          <li>withdrawal of consent given (Art. 7(3) GDPR),</li>
           <li>
-            Beschwerde bei einer Aufsichtsbehörde, insbesondere der für unseren Sitz zuständigen
-            Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).
+            to lodge a complaint with a supervisory authority, in particular the data protection
+            authority responsible for your place of residence (Art. 77 GDPR).
           </li>
         </ul>
-        <p>Richten Sie Anfragen bitte an: {contactEmail}</p>
+        <p>Please direct requests to: {contactEmail}</p>
       </section>
 
       <section className="legal-section">
-        <h2>8. Sicherheit</h2>
+        <h2>8. Security</h2>
         <p>
-          Passwörter werden von Supabase Auth ausschließlich als Hash gespeichert und nie im
-          Klartext übertragen oder abgelegt. Die gesamte Kommunikation erfolgt verschlüsselt
-          (TLS/HTTPS). Zugriffe auf Ihre Daten sind über die Anmeldung beschränkt.
+          Passwords are stored by Supabase Auth exclusively as a hash and are never transmitted or
+          stored in plain text. All communication is encrypted (TLS/HTTPS). Access to your data is
+          restricted by sign-in.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>9. Automatisierte Entscheidungsfindung</h2>
+        <h2>9. Automated decision-making</h2>
         <p>
-          Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne des
-          Art. 22 DSGVO findet nicht statt.
+          No automated decision-making, including profiling within the meaning of Art. 22 GDPR,
+          takes place.
         </p>
       </section>
 
       <p className="legal-warn">
-        Vor dem Livegang auszufüllen: Betreiberangaben und Kontakt-E-Mail in{' '}
-        <code>src/pages/legal/legalInfo.ts</code> ersetzen und ggf. durch einen Datenschutzexperten
-        prüfen lassen. Stand: {updatedAt}.
+        Complete before going live: replace the operator details and contact email in{' '}
+        <code>src/pages/legal/legalInfo.ts</code> and have this reviewed by a data protection expert
+        for your target jurisdiction. Last updated: {updatedAt}.
       </p>
     </LegalLayout>
   )

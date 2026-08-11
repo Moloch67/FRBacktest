@@ -6,6 +6,7 @@ import RequireAdmin from './components/Auth/RequireAdmin'
 import PlanGate from './components/Auth/PlanGate'
 import LandingPage from './pages/LandingPage'
 import DashboardPage from './pages/DashboardPage'
+import DashboardPreviewPage from './pages/DashboardPreviewPage'
 import ReplayPage from './pages/ReplayPage'
 import StatisticsPage from './pages/StatisticsPage'
 import JournalPage from './pages/JournalPage'
@@ -38,12 +39,12 @@ import { initAnalytics, trackPageView } from './lib/analytics'
 
 const legalPages = (
   <>
-    <Route path="/impressum" element={<ImpressumPage />} />
-    <Route path="/datenschutz" element={<DatenschutzPage />} />
-    <Route path="/agb" element={<AgbPage />} />
+    <Route path="/legal-notice" element={<ImpressumPage />} />
+    <Route path="/privacy" element={<DatenschutzPage />} />
+    <Route path="/terms" element={<AgbPage />} />
     <Route path="/cookies" element={<CookiePolicyPage />} />
-    <Route path="/widerruf" element={<WiderrufPage />} />
-    <Route path="/barrierefreiheit" element={<AccessibilityPage />} />
+    <Route path="/withdrawal" element={<WiderrufPage />} />
+    <Route path="/accessibility" element={<AccessibilityPage />} />
   </>
 )
 
@@ -88,7 +89,7 @@ export default function App() {
     <BrowserRouter>
       <AnalyticsRouter />
       <a className="skip-link" href="#main-content">
-        Zum Inhalt springen
+        Skip to content
       </a>
       <Routes>
         {/* Public */}
@@ -106,6 +107,7 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/dashboard-preview" element={<DashboardPreviewPage />} />
             <Route path="/replay" element={<ReplayPage />} />
             <Route
               path="/statistics"

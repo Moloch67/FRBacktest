@@ -6,7 +6,7 @@ export interface Crumb {
 }
 
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const trail: Crumb[] = [{ label: 'Start', to: '/' }, ...items]
+  const trail: Crumb[] = [{ label: 'Home', to: '/' }, ...items]
 
   return (
     <nav className="breadcrumbs" aria-label="Brotkrumen-Navigation">

@@ -1,5 +1,5 @@
 import type { TradeStats } from '../../types'
-import { formatCurrency, formatPercent, formatDuration } from '../../utils/format'
+import { formatCurrency, formatPercent, formatDuration, formatNumber } from '../../utils/format'
 
 interface Props {
   stats: TradeStats
@@ -12,12 +12,12 @@ const statConfig: { key: keyof TradeStats; label: string; format: (v: any) => st
   { key: 'winRate', label: 'Win Rate', format: (v) => formatPercent(v) },
   { key: 'longTrades', label: 'Long Trades', format: (v) => v.toString() },
   { key: 'shortTrades', label: 'Short Trades', format: (v) => v.toString() },
-  { key: 'avgRR', label: 'Avg R:R', format: (v) => v.toFixed(2) },
+  { key: 'avgRR', label: 'Avg R:R', format: (v) => formatNumber(v) },
   { key: 'avgWin', label: 'Avg Win', format: (v) => formatCurrency(v) },
   { key: 'avgLoss', label: 'Avg Loss', format: (v) => formatCurrency(v) },
   { key: 'totalProfit', label: 'Total Profit', format: (v) => formatCurrency(v) },
   { key: 'netPnL', label: 'Net PnL', format: (v) => formatCurrency(v) },
-  { key: 'profitFactor', label: 'Profit Factor', format: (v) => v === Infinity ? '∞' : v.toFixed(2) },
+  { key: 'profitFactor', label: 'Profit Factor', format: (v) => formatNumber(v) },
   { key: 'expectancy', label: 'Expectancy', format: (v) => formatCurrency(v) },
   { key: 'maxDrawdown', label: 'Max Drawdown', format: (v) => formatPercent(v) },
   { key: 'largestWin', label: 'Largest Win', format: (v) => formatCurrency(v) },

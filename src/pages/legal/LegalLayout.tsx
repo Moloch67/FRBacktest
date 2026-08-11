@@ -8,11 +8,11 @@ interface Props {
   children: ReactNode
 }
 
-/** Shared shell for the German legal pages (public, no auth required). */
+/** Shared shell for the legal pages (public, no auth required). */
 export default function LegalLayout({ title, description, children }: Props) {
   usePageMeta({
     title: `${title} — FRBacktest`,
-    description: description ?? `${title} der FRBacktest-Plattform.`,
+    description: description ?? `${title} of the FRBacktest platform.`,
     path: window.location.pathname,
   })
 

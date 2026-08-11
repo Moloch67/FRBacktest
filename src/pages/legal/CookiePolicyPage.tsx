@@ -6,33 +6,33 @@ import usePageMeta from '../../hooks/usePageMeta'
 const STORAGE_TABLE = [
   {
     key: 'sb-…-auth-token',
-    purpose: 'Sitzungstoken von Supabase Auth',
-    cat: 'Notwendig',
+    purpose: 'Session token from Supabase Auth',
+    cat: 'Necessary',
   },
   {
     key: CONSENT_KEY,
-    purpose: 'Speicherung der Cookie-Einwilligung',
-    cat: 'Notwendig',
+    purpose: 'Stores your cookie consent choice',
+    cat: 'Necessary',
   },
   {
     key: 'frb:gamification',
-    purpose: 'Spielstand: XP, Serien, aktive Tage (Heatmap)',
-    cat: 'Notwendig (App-Funktion)',
+    purpose: 'Progress: XP, streaks, active days (heatmap)',
+    cat: 'Necessary (app feature)',
   },
   {
     key: 'frb:notifications',
-    purpose: 'Benachrichtigungen innerhalb der App',
-    cat: 'Notwendig (App-Funktion)',
+    purpose: 'In-app notifications',
+    cat: 'Necessary (app feature)',
   },
   {
     key: 'frb:scanner:last',
-    purpose: 'Zuletzt gewählte Scanner-Symbols',
-    cat: 'Notwendig (App-Funktion)',
+    purpose: 'Most recently selected scanner symbols',
+    cat: 'Necessary (app feature)',
   },
   {
     key: '_ga, _ga_…, gtag.js',
-    purpose: 'Google Analytics 4 (anonymisiert, IP-Masking) — nur nach Einwilligung',
-    cat: 'Optional (Analyse)',
+    purpose: 'Google Analytics 4 (anonymized, IP masking) — only after consent',
+    cat: 'Optional (analytics)',
   },
 ]
 
@@ -43,33 +43,32 @@ export default function CookiePolicyPage() {
   const acceptNecessary = useConsentStore((s) => s.acceptNecessary)
 
   usePageMeta({
-    title: 'Cookie-Richtlinie — FRBacktest',
-    description: 'Welche Daten FRBacktest in Ihrem Browser speichert und wie Sie Ihre Einwilligung verwalten.',
+    title: 'Cookie Policy — FRBacktest',
+    description: 'What data FRBacktest stores in your browser and how to manage your consent.',
     path: '/cookies',
   })
 
   return (
-    <LegalLayout title="Cookie-Richtlinie & lokale Speicherung">
+    <LegalLayout title="Cookie Policy & Local Storage">
       <section className="legal-section">
-        <h2>1. Was wir verwenden</h2>
+        <h2>1. What we use</h2>
         <p>
-          {appName} verwendet keine Werbecookies und kein Cross-Site-Tracking. Die Anwendung
-          speichert <strong>notwendige Daten im localStorage</strong> Ihres Browsers (siehe
-          Tabelle) und setzt ausschließlich nach Ihrer Einwilligung{' '}
-          <strong>Google Analytics 4</strong> mit aktivierter IP-Anonymisierung ein, um
-          Besucherzahlen und Nutzung auszuwerten. Daten, die von Drittanbietern stammen, werden
-          nur mit Ihrer Zustimmung geladen.
+          {appName} uses no advertising cookies and no cross-site tracking. The application stores{' '}
+          <strong>necessary data in your browser&rsquo;s localStorage</strong> (see the table) and
+          only uses <strong>Google Analytics 4</strong> with IP anonymization enabled, after your
+          consent, to measure visitor numbers and usage. Third-party data is only loaded with your
+          consent.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>2. Im Einzelnen gespeicherte Daten</h2>
+        <h2>2. Data stored in detail</h2>
         <table className="legal-table">
           <thead>
             <tr>
-              <th>Speicherort</th>
-              <th>Inhalt / Zweck</th>
-              <th>Kategorie</th>
+              <th>Storage location</th>
+              <th>Content / purpose</th>
+              <th>Category</th>
             </tr>
           </thead>
           <tbody>
@@ -85,41 +84,41 @@ export default function CookiePolicyPage() {
           </tbody>
         </table>
         <p>
-          Inhaltsdaten (Journale, Sessions, Challenges) werden mit Ihrer E-Mail-Adresse verknüpft
-          auf den Servern unseres Hosting-Anbieters gespeichert — siehe{' '}
-          <a href="/datenschutz">Datenschutzerklärung</a>, Abschnitt 3 und 4.
+          Content data (journals, sessions, challenges) is stored on our hosting provider&rsquo;s
+          servers, linked to your email address — see the{' '}
+          <a href="/privacy">Privacy Policy</a>, sections 3 and 4.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>3. Ihre Einwilligung</h2>
+        <h2>3. Your consent</h2>
         <p>
-          Notwendige Speicherung benötigt keine Einwilligung (§ 25 Abs. 2 TDDDG).{' '}
-          <strong>Google Analytics</strong> wird erst geladen, nachdem Sie auf „Alle akzeptieren"
-          geklickt haben. Sie können Ihre Auswahl jederzeit ändern oder widerrufen:
+          Necessary storage does not require consent. <strong>Google Analytics</strong> is only
+          loaded after you click &ldquo;Accept all&rdquo;. You can change or withdraw your choice at
+          any time:
         </p>
         <div className="cookie-settings panel">
           <div className="cookie-status-row">
             <div>
-              <strong>Notwendige Speicherung</strong>
-              <div className="cookie-status-sub">Immer aktiv — keine Tracking- oder Werbefunktionen</div>
+              <strong>Necessary storage</strong>
+              <div className="cookie-status-sub">Always on — no tracking or advertising features</div>
             </div>
-            <span className="cookie-pill on">Aktiv</span>
+            <span className="cookie-pill on">On</span>
           </div>
           <div className="cookie-status-row">
             <div>
-              <strong>Google Analytics (anonymisiert)</strong>
+              <strong>Google Analytics (anonymized)</strong>
               <div className="cookie-status-sub">
-                Besucherzahlen &amp; Nutzungsanalyse — nur nach Einwilligung
+                Visitor numbers &amp; usage analytics — only after consent
               </div>
             </div>
             <span className={`cookie-pill ${consent.analytics ? 'on' : ''}`}>
-              {consent.analytics ? 'Aktiviert' : 'Deaktiviert'}
+              {consent.analytics ? 'Enabled' : 'Disabled'}
             </span>
           </div>
           {consent.decisionMade && (
             <p className="cookie-status-sub">
-              Entscheidung vom {consent.savedAt ? new Date(consent.savedAt).toLocaleString('de-DE') : '—'}.
+              Decision made on {consent.savedAt ? new Date(consent.savedAt).toLocaleString('en-US') : '—'}.
             </p>
           )}
           <div className="cookie-actions">
@@ -130,7 +129,7 @@ export default function CookiePolicyPage() {
                 window.location.reload()
               }}
             >
-              Alle akzeptieren
+              Accept all
             </button>
             <button
               className="btn-secondary"
@@ -139,28 +138,28 @@ export default function CookiePolicyPage() {
                 window.location.reload()
               }}
             >
-              Nur notwendige akzeptieren
+              Accept necessary only
             </button>
             <button className="btn-secondary" onClick={() => revoke()}>
-              Einwilligung widerrufen (Banner erneut anzeigen)
+              Withdraw consent (show banner again)
             </button>
           </div>
         </div>
       </section>
 
       <section className="legal-section">
-        <h2>4. Dritte</h2>
+        <h2>4. Third parties</h2>
         <p>
-          <strong>Google Analytics 4</strong> (Google Ireland Limited, Gordon House, Barrow
-          Street, Dublin 4, Irland): Auswertung von Besucherzahlen und Nutzungsverhalten mit
-          aktivierter IP-Anonymisierung. Es werden keine personenbezogenen Daten wie Name oder
-          E-Mail übertragen. Für die Anmeldung setzt die Anwendung außerdem Supabase Auth ein;
-          das dabei gesetzte Sitzungs-Token wird lokal gespeichert (siehe Tabelle oben).
+          <strong>Google Analytics 4</strong> (Google Ireland Limited, Gordon House, Barrow Street,
+          Dublin 4, Ireland): analysis of visitor numbers and usage behavior with IP anonymization
+          enabled. No personal data such as name or email is transmitted. For sign-in, the
+          application also uses Supabase Auth; the session token it sets is stored locally (see the
+          table above).
         </p>
       </section>
 
       <p className="legal-warn">
-        Stand: {updatedAt}. Fragen: {contactEmail}
+        Last updated: {updatedAt}. Questions: {contactEmail}
       </p>
     </LegalLayout>
   )

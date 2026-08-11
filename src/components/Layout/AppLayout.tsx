@@ -5,9 +5,11 @@ import JournalAutoLogger from '../Journal/JournalAutoLogger'
 import { useMarketStore } from '../../store/marketStore'
 import Breadcrumbs from './Breadcrumbs'
 import usePageMeta from '../../hooks/usePageMeta'
+import { useUiStore } from '../../store/uiStore'
 
 const ROUTE_LABELS: Record<string, string> = {
   '/dashboard': 'Dashboard',
+  '/dashboard-preview': 'Dashboard (preview)',
   '/replay': 'Replay',
   '/statistics': 'Statistics',
   '/journal': 'Journal',
@@ -23,6 +25,7 @@ const ROUTE_LABELS: Record<string, string> = {
 export default function AppLayout() {
   const init = useMarketStore((s) => s.init)
   const location = useLocation()
+  const collapsed = useUiStore((s) => s.sidebarCollapsed)
 
   // Load candles for the initial symbol once the authed shell mounts.
   useEffect(() => {
@@ -33,12 +36,12 @@ export default function AppLayout() {
 
   usePageMeta({
     title: crumbs ? `${crumbs} — FRBacktest` : 'FRBacktest',
-    description: 'Trading-Replay, Auto-Journal und Edge-Analytics in deinem FRBacktest-Konto.',
+    description: 'Trading replay, auto-journal, and edge analytics in your FRBacktest account.',
     path: location.pathname,
   })
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout ${collapsed ? 'sidebar-collapsed' : ''}`}>
       <Sidebar />
       <JournalAutoLogger />
       <main className="main-content" id="main-content" tabIndex={-1}>

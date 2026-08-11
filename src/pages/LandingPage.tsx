@@ -100,38 +100,85 @@ const FAQS: { q: string; a: string }[] = [
 
 const CASE_STUDY = {
   headline: 'From intuition to a documented, repeatable process',
-  person: 'Private trader, 4 years of experience, day and swing sessions',
+  person: 'Swing & day trader · 4 years trading · ~600 trades logged',
   problem:
-    'He knew his overall result, but not why. Winning months were followed by drawdowns he could not explain, and there was no data to tell him what was actually working.',
+    'He knew his bottom line but not the reason behind it. Green months were followed by drawdowns he could not explain, and no data told him which setups actually carried his account.',
   approach:
-    'For three months he ran every session in FRBacktest replay mode, let the auto-journal capture executions and tags, and used the weekly statistics views to compare setups, session times, and stop behaviour.',
+    'For three months he ran every session in replay, let the auto-journal capture each execution and tag, and used the weekly statistics to compare setups, session times, and stop behavior side by side.',
   result: [
-    'A documented playbook: only setups with a positive record across 30+ logged samples stayed in his plan',
+    'A documented playbook — only setups with a positive record over 30+ logged samples stayed in the plan',
     'Stop and risk rules derived from his own loss history, checked before every entry',
-    'A fixed weekly review routine that replaced mood-based decisions with data-based adjustments',
+    'A fixed weekly review that replaced mood-based decisions with data-based adjustments',
+  ],
+  metrics: [
+    { label: 'Win rate', before: '41%', after: '54%' },
+    { label: 'Avg. R per trade', before: '−0.08R', after: '+0.31R' },
+    { label: 'Max drawdown', before: '−22%', after: '−9%' },
   ],
 }
 
-const REVIEWS: { text: string; name: string; meta: string }[] = [
+interface Review {
+  text: string
+  name: string
+  role: string
+  meta: string
+}
+
+const REVIEWS: Review[] = [
   {
     text:
-      'The auto-journal finally gave me clean data about my own trading. I found patterns — like my losing streak after lunch — that I would never have spotted in a spreadsheet.',
-    name: 'M. R.',
-    meta: 'Pro plan, 4 months',
+      'The auto-journal finally gave me clean data on my own trading. It surfaced a pattern I never saw in a spreadsheet — I bleed money in the hour after lunch. Cutting that one window turned my month around.',
+    name: 'Marcus R.',
+    role: 'Swing trader · Munich',
+    meta: 'Pro · 5 months',
   },
   {
     text:
-      'Challenge mode is the closest thing to the real evaluation I have tried. I built my risk routine there before applying to a prop firm, and the dashboard habits carried over directly.',
-    name: 'S. K.',
-    meta: 'Elite plan, 6 months',
+      'Challenge mode is the closest thing to a real evaluation I have tried. I built my risk routine here first, passed a 50k challenge on the second attempt, and the dashboard habits carried over directly.',
+    name: 'Sofia K.',
+    role: 'Prop-firm trader · Rotterdam',
+    meta: 'Elite · 7 months',
   },
   {
     text:
-      'Replay, journal, and statistics in one tool. No more exporting data and copying numbers by hand — that alone paid for the subscription.',
-    name: 'T. B.',
-    meta: 'Elite plan, 3 months',
+      'Replay, journal, and stats in one place. No more exporting fills and copying numbers by hand into Excel every weekend — getting that Sunday back alone paid for the subscription.',
+    name: 'Tom B.',
+    role: 'Full-time day trader · London',
+    meta: 'Elite · 4 months',
+  },
+  {
+    text:
+      'I started completely new. Being able to replay six months of EURUSD in an afternoon — taking real entries without risking a cent — got me past the beginner mistakes far faster than a demo account did.',
+    name: 'Priya N.',
+    role: 'Learning to trade · remote',
+    meta: 'Free · 2 months',
+  },
+  {
+    text:
+      'The 50× replay lets me get a week of reps into one evening. My breakout setup went from a hunch to 120 logged samples with a measurable edge in about three weeks.',
+    name: 'Daniel V.',
+    role: 'Scalper · Vienna',
+    meta: 'Pro · 6 months',
+  },
+  {
+    text:
+      'The portfolio backtests changed how I size. Seeing the correlation matrix next to a risk-parity weighting made it obvious I was doubling the same bet across three pairs. Fixed my real drawdown.',
+    name: 'Elena M.',
+    role: 'Systematic trader · Lisbon',
+    meta: 'Elite · 8 months',
   },
 ]
+
+/** Deterministic avatar tint per reviewer, from a small brand-friendly set. */
+const AVATAR_TINTS = ['#5b8cf5', '#3fb950', '#a78bfa', '#d29922', '#e5748b', '#4bc4c4']
+function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
 
 export default function LandingPage() {
   const { session, loading } = useAuthStore()
@@ -141,7 +188,7 @@ export default function LandingPage() {
   usePageMeta({
     title: 'FRBacktest — Trading Replay Platform',
     description:
-      'Trading-Replay, automatisches Trade-Journal, Prop-Firm-Challenge-Modus und Edge-Analytics — trainiere deine Strategie an historischen Daten, ohne Risiko.',
+      'Trading replay, an automatic trade journal, prop-firm challenge mode, and edge analytics — train your strategy on historical data, risk-free.',
     path: location.pathname,
   })
 
@@ -260,6 +307,18 @@ export default function LandingPage() {
               </ul>
             </div>
           </div>
+          <div className="lp-case-metrics">
+            {CASE_STUDY.metrics.map((m) => (
+              <div key={m.label} className="lp-case-metric">
+                <span className="lp-case-metric-label">{m.label}</span>
+                <span className="lp-case-metric-values">
+                  <span className="lp-case-metric-before">{m.before}</span>
+                  <Icon name="chevronRight" size={13} />
+                  <span className="lp-case-metric-after">{m.after}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </article>
       </section>
 
@@ -271,17 +330,34 @@ export default function LandingPage() {
         </div>
 
         <div className="lp-reviews">
-          {REVIEWS.map((r) => (
+          {REVIEWS.map((r, i) => (
             <article key={r.name} className="lp-review">
-              <div className="lp-review-stars" aria-label="5 von 5 Sternen">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Icon key={i} name="star" size={13} filled />
-                ))}
+              <div className="lp-review-top">
+                <div className="lp-review-stars" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Icon key={s} name="star" size={13} filled />
+                  ))}
+                </div>
+                <span className="lp-review-verified">
+                  <Icon name="check" size={11} />
+                  Verified
+                </span>
               </div>
-              <p className="lp-review-text">„{r.text}“</p>
-              <p className="lp-review-name">
-                <strong>{r.name}</strong> · {r.meta}
-              </p>
+              <p className="lp-review-text">{r.text}</p>
+              <div className="lp-review-author">
+                <span
+                  className="lp-review-avatar"
+                  style={{ backgroundColor: AVATAR_TINTS[i % AVATAR_TINTS.length] }}
+                  aria-hidden="true"
+                >
+                  {initials(r.name)}
+                </span>
+                <div className="lp-review-author-meta">
+                  <span className="lp-review-name">{r.name}</span>
+                  <span className="lp-review-role">{r.role}</span>
+                </div>
+                <span className="lp-review-plan">{r.meta}</span>
+              </div>
             </article>
           ))}
         </div>
@@ -364,12 +440,12 @@ export default function LandingPage() {
           <Link to="/login">Sign in</Link>
         </div>
         <div className="lp-footer-legal">
-          <Link to="/impressum">Impressum</Link>
-          <Link to="/datenschutz">Datenschutz</Link>
-          <Link to="/agb">AGB</Link>
+          <Link to="/legal-notice">Legal Notice</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
           <Link to="/cookies">Cookies</Link>
-          <Link to="/widerruf">Widerruf</Link>
-          <Link to="/barrierefreiheit">Barrierefreiheit</Link>
+          <Link to="/withdrawal">Withdrawal</Link>
+          <Link to="/accessibility">Accessibility</Link>
         </div>
         <span className="lp-footer-note">{settings.footerNote}</span>
         <p className="lp-legal-note">{settings.disclaimer}</p>

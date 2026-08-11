@@ -4,8 +4,8 @@
  */
 
 export const appName = 'FRBacktest'
-export const appUrl = '[https://deine-domain.de]'
-export const contactEmail = '[kontakt@deine-domain.de]'
-export const operatorName = '[Vor- und Nachname]'
-export const operatorAddress = '[Straße und Hausnummer, PLZ und Ort]'
-export const updatedAt = '09. August 2026'
+export const appUrl = '[https://your-domain.com]'
+export const contactEmail = '[contact@your-domain.com]'
+export const operatorName = '[First and last name]'
+export const operatorAddress = '[Street and number, postal code and city]'
+export const updatedAt = 'August 9, 2026'

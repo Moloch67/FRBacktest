@@ -3,117 +3,111 @@ import { appName, appUrl, contactEmail, updatedAt } from './legalInfo'
 
 export default function AgbPage() {
   return (
-    <LegalLayout title="Allgemeine Geschäftsbedingungen (AGB)">
+    <LegalLayout title="Terms of Service">
       <section className="legal-section">
-        <h2>1. Geltungsbereich</h2>
+        <h2>1. Scope</h2>
         <p>
-          Diese Allgemeinen Geschäftsbedingungen gelten für die Nutzung der Webanwendung {appName}{' '}
-          ({appUrl}) durch Verbraucher und Unternehmer. Mit der Registrierung oder Nutzung der
-          Anwendung akzeptieren Sie diese Bedingungen.
+          These Terms of Service govern the use of the web application {appName} ({appUrl}) by
+          consumers and businesses. By registering for or using the application, you accept these
+          terms.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>2. Leistungsbeschreibung</h2>
+        <h2>2. Description of service</h2>
         <p>
-          {appName} stellt eine browserbasierte Backtesting-Simulationsumgebung bereit: historische
-          Kursdaten können abgespielt, Trades simuliert und Journale geführt werden. Die Anwendung
-          wird derzeit kostenlos angeboten. Kostenpflichtige Pläne können künftig eingeführt werden;
-          die Bedingungen hierzu werden vor Einführung ergänzt.
+          {appName} provides a browser-based backtesting and simulation environment: historical
+          price data can be replayed, trades simulated, and journals kept. The application is
+          currently offered free of charge. Paid plans may be introduced in the future; the terms
+          for these will be added before they launch.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>3. Registrierung und Konto</h2>
+        <h2>3. Registration and account</h2>
         <ul>
-          <li>Sie müssen ein Konto mit einer gültigen E-Mail-Adresse erstellen.</li>
-          <li>Sie sind verpflichtet, Zugangsdaten vertraulich zu behandeln und uns über Missbrauch zu informieren.</li>
-          <li>Ein Konto ist nicht übertragbar. Mehrfachkonten desselben Anbieters sind nicht zulässig.</li>
-          <li>Sie können Ihr Konto jederzeit über die Konto-Seite löschen; damit werden alle zugehörigen Daten entfernt.</li>
+          <li>You must create an account with a valid email address.</li>
+          <li>You are required to keep your credentials confidential and to notify us of any misuse.</li>
+          <li>An account is not transferable. Multiple accounts held by the same person are not permitted.</li>
+          <li>You can delete your account at any time from the Account page; this removes all associated data.</li>
         </ul>
       </section>
 
       <section className="legal-section">
-        <h2>4. Keine Anlageberatung, keine Anlagevermittlung</h2>
+        <h2>4. No investment advice, no brokerage</h2>
         <p>
-          {appName} ist ein Werkzeug zur Simulation. Wir erbringen keine Anlageberatung,
-          Anlagevermittlung, keine Vermittlung von Finanzinstrumenten und keine individuelle
-          Empfehlung. Inhalte der Anwendung sind keine Aufforderung zum Erwerb oder Verkauf von
-          Finanzinstrumenten. Handel mit Forex, CFDs und anderen gehebelten Produkten kann zum
-          vollständigen Verlust des eingesetzten Kapitals führen.
+          {appName} is a simulation tool. We do not provide investment advice, brokerage, the
+          arrangement of financial instruments, or individual recommendations. Content within the
+          application is not a solicitation to buy or sell financial instruments. Trading forex,
+          CFDs, and other leveraged products can lead to the total loss of the capital invested.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>5. Haftungsausschluss für Backtesting-Ergebnisse</h2>
+        <h2>5. Disclaimer for backtesting results</h2>
         <p>
-          Backtesting-Ergebnisse sind hypothetisch. Sie beruhen auf historischen Daten und
-          Simulationen, berücksichtigen gegebenenfalls keine Liquidität, Slippage, Orderausführung,
-          Gebühren oder reale Marktbedingungen und sind keine Garantie oder Indikation für
-          zukünftige Ergebnisse. Für Handelsentscheidungen, die Sie auf Basis der Anwendung treffen,
-          übernehmen wir keine Haftung.
+          Backtesting results are hypothetical. They are based on historical data and simulations,
+          may not account for liquidity, slippage, order execution, fees, or real market conditions,
+          and are not a guarantee or indication of future results. We accept no liability for
+          trading decisions you make on the basis of the application.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>6. Pflichten der Nutzer</h2>
+        <h2>6. User obligations</h2>
         <ul>
-          <li>Sie stellen sicher, dass Ihre Inhalte (Journale, Challenges, Kommentare) keine Rechte Dritter verletzen.</li>
-          <li>Missbrauch, Umgehung von Zugriffsbeschränkungen, automatisierter Massenzugriff und Beeinträchtigung des Betriebs sind untersagt.</li>
-          <li>Bei Verstoß können wir Inhalte entfernen und das Konto vorübergehend sperren oder löschen.</li>
+          <li>You ensure that your content (journals, challenges, comments) does not infringe the rights of third parties.</li>
+          <li>Misuse, circumventing access restrictions, automated bulk access, and interference with operations are prohibited.</li>
+          <li>In the event of a breach, we may remove content and temporarily suspend or delete the account.</li>
         </ul>
       </section>
 
       <section className="legal-section">
-        <h2>7. Geistiges Eigentum</h2>
+        <h2>7. Intellectual property</h2>
         <p>
-          Die Anwendung, ihre Oberfläche und die enthaltene Software sind urheberrechtlich
-          geschützt. Eine Vervielfältigung, Verbreitung oder Verwertung über den vertragsgemäßen
-          Gebrauch hinaus ist nicht gestattet.
+          The application, its interface, and the software it contains are protected by copyright.
+          Reproduction, distribution, or exploitation beyond contractual use is not permitted.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>8. Haftung</h2>
+        <h2>8. Liability</h2>
         <p>
-          Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie nach den gesetzlichen
-          Vorgaben für Verletzungen von Leben, Körper und Gesundheit und nach dem
-          Produkthaftungsgesetz. Im Übrigen ist unsere Haftung auf den vertragstypischen,
-          vorhersehbaren Schaden begrenzt, soweit es um leichte Fahrlässigkeit geht. Die Haftung
-          nach § 44a TKG (früher § 7 ff. TMG) bleibt unberührt: Wir sind für eigene Inhalte
-          verantwortlich, aber nicht verpflichtet, fremde Inhalte dauerhaft zu überwachen.
+          We are liable without limitation for intent and gross negligence, as well as under
+          applicable law for injury to life, body, and health. Otherwise, our liability is limited
+          to the foreseeable damage typical for this type of contract where only slight negligence
+          is involved. We are responsible for our own content but are not obliged to permanently
+          monitor third-party content.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>9. Verfügbarkeit und Änderungen</h2>
+        <h2>9. Availability and changes</h2>
         <p>
-          Die Anwendung wird ohne Gewähr auf ständige Verfügbarkeit bereitgestellt
-          („as is“). Wir dürfen Funktionen ändern, einstellen oder die Anwendung einstellen, soweit
-          dies für Sie zumutbar ist. Wesentliche Änderungen dieser AGB teilen wir Ihnen per E-Mail
-          mit; sie gelten als angenommen, wenn Sie der Änderung nicht innerhalb von sechs Wochen
-          widersprechen.
+          The application is provided without any guarantee of continuous availability
+          (&ldquo;as is&rdquo;). We may change or discontinue features, or discontinue the
+          application, insofar as this is reasonable for you. We will notify you of material changes
+          to these terms by email; they are deemed accepted if you do not object within six weeks.
         </p>
       </section>
 
       <section className="legal-section">
-        <h2>10. Streitbeilegung und Schlussbestimmungen</h2>
+        <h2>10. Dispute resolution and final provisions</h2>
         <p>
-          Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts,
-          soweit zwingende Verbraucherschutzbestimmungen nicht etwas anderes vorschreiben. Für
-          Verbraucher gilt die Gerichtsbarkeit ihres Wohnsitzes. Wir sind nicht bereit und nicht
-          verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
-          teilzunehmen (Hinweis nach § 36 VSBG; EU-Plattform zur Online-Streitbeilegung:{' '}
+          These terms are governed by applicable law, subject to any mandatory consumer protection
+          provisions of your country of residence. For consumers, the courts of their place of
+          residence have jurisdiction. The EU online dispute resolution platform is available at{' '}
           <a href="https://ec.europa.eu/consumers/odr" rel="noreferrer" target="_blank">
             ec.europa.eu/consumers/odr
           </a>
-          ). Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen
-          Bestimmungen unberührt.
+          . Should individual provisions be invalid, the validity of the remaining provisions is
+          unaffected.
         </p>
       </section>
 
       <p className="legal-warn">
-        Vor Veröffentlichung rechtlich prüfen lassen. Stand: {updatedAt}. Kontakt: {contactEmail}
+        Have this reviewed by a lawyer for your target jurisdiction before publishing. Last updated:{' '}
+        {updatedAt}. Contact: {contactEmail}
       </p>
     </LegalLayout>
   )
