@@ -221,6 +221,7 @@ export default function LandingPage() {
 
       <section className="lp-hero">
         <div className="lp-glow" aria-hidden="true" />
+        <div className="lp-glow-secondary" aria-hidden="true" />
         <h1 className="lp-headline">
           {settings.heroTitle.split('\n').map((line, i) => (
             <span key={i}>

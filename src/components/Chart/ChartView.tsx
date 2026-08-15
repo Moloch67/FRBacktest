@@ -18,13 +18,19 @@ import { useReplayStore } from '../../store/replayStore'
 import { useTradeStore } from '../../store/tradeStore'
 
 const C = {
-  bg: '#0c0c0e',
-  text: '#9d9da6',
-  grid: '#222226',
-  up: '#3fb950',
-  down: '#e5484d',
-  entry: '#5b8cf5',
+  bg: '#0a0d12',
+  text: '#7c8695',
+  grid: '#1e2631',
+  up: '#37c465',
+  down: '#f0575d',
+  entry: '#4f8dff',
+  sl: '#f0575d',
+  tp: '#37c465',
+  slDrag: '#ff6b6b',
+  tpDrag: '#4ade80',
 }
+
+type DragTarget = 'sl' | 'tp' | null
 
 export default function ChartView() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -32,9 +38,19 @@ export default function ChartView() {
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null)
   const priceLinesRef = useRef<IPriceLine[]>([])
-  // The replay should only ever move forward on its own; keep the chart from
-  // refitting once the user has panned or zoomed.
   const userMovedRef = useRef(false)
+  
+  const dragRef = useRef<{
+    target: DragTarget
+    startY: number
+    startPrice: number
+    currentPrice: number
+  }>({
+    target: null,
+    startY: 0,
+    startPrice: 0,
+    currentPrice: 0,
+  })
 
   const market = useMarketStore((s) => s.market)
   const currentIndex = useReplayStore((s) => s.currentIndex)
@@ -93,9 +109,6 @@ export default function ChartView() {
       userMovedRef.current = true
     })
 
-    // Click a candle to scrub the replay there. This used to be wired to
-    // subscribeCrosshairMove, which meant simply moving the mouse across the
-    // chart dragged the replay head with it.
     chart.subscribeClick((param) => {
       if (param.time == null) return
       const seconds = param.time as unknown as number
@@ -132,12 +145,10 @@ export default function ChartView() {
     return () => cleanup?.()
   }, [initChart])
 
-  // Reset the view when the market changes -- the old range is meaningless.
   useEffect(() => {
     userMovedRef.current = false
   }, [market.symbol])
 
-  // Candles up to the replay head.
   useEffect(() => {
     if (!seriesRef.current) return
     const data = market.data.slice(0, currentIndex + 1).map((d) => ({
@@ -151,7 +162,6 @@ export default function ChartView() {
     if (!userMovedRef.current) chartRef.current?.timeScale().fitContent()
   }, [market.data, currentIndex])
 
-  // Entry / stop / target as real price lines on the open position.
   useEffect(() => {
     const series = seriesRef.current
     if (!series) return
@@ -176,11 +186,10 @@ export default function ChartView() {
     }
 
     add(trade.entryPrice, C.entry, 'Entry')
-    if (trade.stopLoss) add(trade.stopLoss, C.down, 'SL')
-    if (trade.takeProfit) add(trade.takeProfit, C.up, 'TP')
+    if (trade.stopLoss) add(trade.stopLoss, C.sl, 'SL')
+    if (trade.takeProfit) add(trade.takeProfit, C.tp, 'TP')
   }, [openTrades])
 
-  // Entry and exit markers for everything that's happened so far.
   useEffect(() => {
     if (!markersRef.current) return
 
@@ -216,14 +225,128 @@ export default function ChartView() {
       })
     }
 
-    // The plugin requires markers in ascending time order.
     markers.sort((a, b) => (a.time as number) - (b.time as number))
     markersRef.current.setMarkers(markers)
   }, [closedTrades, openTrades])
 
+  useEffect(() => {
+    const container = containerRef.current
+    const series = seriesRef.current
+    if (!container || !series) return
+
+    const getMousePos = (e: MouseEvent) => {
+      const rect = container.getBoundingClientRect()
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      }
+    }
+
+    const findNearbyLine = (y: number): DragTarget => {
+      const trade = useTradeStore.getState().openTrades[0]
+      if (!trade) return null
+
+      const price = series.coordinateToPrice(y)
+      if (price === null || price === undefined) return null
+
+      const threshold = Math.abs(trade.entryPrice * 0.003)
+
+      if (trade.stopLoss && Math.abs(price - trade.stopLoss) < threshold) {
+        return 'sl'
+      }
+      if (trade.takeProfit && Math.abs(price - trade.takeProfit) < threshold) {
+        return 'tp'
+      }
+      return null
+    }
+
+    const handleMouseDown = (e: MouseEvent) => {
+      const pos = getMousePos(e)
+      const target = findNearbyLine(pos.y)
+      
+      if (target) {
+        e.preventDefault()
+        const trade = useTradeStore.getState().openTrades[0]
+        if (!trade) return
+
+        dragRef.current = {
+          target,
+          startY: pos.y,
+          startPrice: target === 'sl' ? trade.stopLoss : trade.takeProfit,
+          currentPrice: target === 'sl' ? trade.stopLoss : trade.takeProfit,
+        }
+
+        container.style.cursor = 'ns-resize'
+      }
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const pos = getMousePos(e)
+      
+      if (dragRef.current.target) {
+        const price = series.coordinateToPrice(pos.y)
+        if (price === null || price === undefined) return
+
+        dragRef.current.currentPrice = price
+
+        const lineIndex = dragRef.current.target === 'sl' ? 1 : 2
+        const line = priceLinesRef.current[lineIndex]
+        if (line) {
+          line.applyOptions({
+            price,
+            color: dragRef.current.target === 'sl' ? C.slDrag : C.tpDrag,
+            lineWidth: 2,
+          })
+        }
+      } else {
+        const target = findNearbyLine(pos.y)
+        container.style.cursor = target ? 'ns-resize' : 'crosshair'
+      }
+    }
+
+    const handleMouseUp = () => {
+      if (dragRef.current.target) {
+        const trade = useTradeStore.getState().openTrades[0]
+        if (!trade) return
+
+        const lineIndex = dragRef.current.target === 'sl' ? 1 : 2
+        const line = priceLinesRef.current[lineIndex]
+        
+        if (line) {
+          const newPrice = dragRef.current.currentPrice
+          if (dragRef.current.target === 'sl') {
+            useTradeStore.getState().updateSLTP(trade.id, newPrice, trade.takeProfit)
+          } else {
+            useTradeStore.getState().updateSLTP(trade.id, trade.stopLoss, newPrice)
+          }
+
+          line.applyOptions({
+            color: dragRef.current.target === 'sl' ? C.sl : C.tp,
+            lineWidth: 1,
+          })
+        }
+
+        dragRef.current = { target: null, startY: 0, startPrice: 0, currentPrice: 0 }
+        container.style.cursor = 'crosshair'
+      }
+    }
+
+    container.addEventListener('mousedown', handleMouseDown)
+    container.addEventListener('mousemove', handleMouseMove)
+    container.addEventListener('mouseup', handleMouseUp)
+    container.addEventListener('mouseleave', handleMouseUp)
+
+    return () => {
+      container.removeEventListener('mousedown', handleMouseDown)
+      container.removeEventListener('mousemove', handleMouseMove)
+      container.removeEventListener('mouseup', handleMouseUp)
+      container.removeEventListener('mouseleave', handleMouseUp)
+    }
+  }, [])
+
   return (
     <div className="chart-wrap">
-      <div ref={containerRef} className="chart-container" />
+      <div ref={containerRef} className="chart-container" style={{ cursor: 'crosshair' }} />
     </div>
   )
 }

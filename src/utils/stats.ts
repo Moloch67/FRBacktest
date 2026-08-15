@@ -4,10 +4,11 @@ export function computeStats(trades: Trade[]): TradeStats {
   const closed = trades.filter((t) => t.status === 'closed')
   const totalTrades = closed.length
   const winning = closed.filter((t) => (t.pnl ?? 0) > 0)
-  const losing = closed.filter((t) => (t.pnl ?? 0) <= 0)
+  const losing = closed.filter((t) => (t.pnl ?? 0) < 0)
   const winningTrades = winning.length
   const losingTrades = losing.length
-  const winRate = totalTrades > 0 ? winningTrades / totalTrades : 0
+  const decisiveTrades = winningTrades + losingTrades
+  const winRate = decisiveTrades > 0 ? winningTrades / decisiveTrades : 0
   const longTrades = closed.filter((t) => t.type === 'long').length
   const shortTrades = closed.filter((t) => t.type === 'short').length
 
@@ -45,7 +46,7 @@ export function computeStats(trades: Trade[]): TradeStats {
   for (const t of [...closed].sort((a, b) => (a.exitTime ?? 0) - (b.exitTime ?? 0))) {
     if ((t.pnl ?? 0) > 0) {
       currentStreak = currentStreak > 0 ? currentStreak + 1 : 1
-    } else {
+    } else if ((t.pnl ?? 0) < 0) {
       currentStreak = currentStreak < 0 ? currentStreak - 1 : -1
     }
     consecutiveWins = Math.max(consecutiveWins, currentStreak > 0 ? currentStreak : 0)

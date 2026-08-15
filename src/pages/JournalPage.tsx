@@ -363,7 +363,7 @@ function Stat({
   tone?: 'good' | 'bad'
 }) {
   return (
-    <div className="journal-stat">
+    <div className={`journal-stat ${tone ?? ''}`}>
       <div className="journal-stat-label">{label}</div>
       <div className={`journal-stat-value mono ${tone ?? ''}`}>{value}</div>
     </div>

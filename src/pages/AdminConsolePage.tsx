@@ -178,10 +178,7 @@ export default function AdminConsolePage() {
         </div>
         <p className="account-hint">
           On this machine, run{' '}
-          <code>
-            cd C:\Users\phill\Downloads\FRBacktest\FRBacktest &amp;&amp; npm run
-            diagnose
-          </code>{' '}
+          <code>npm run diagnose</code>{' '}
           — it checks lint, types, dependencies and the codebase for common
           issues and writes <code>diagnostics-report.json</code>. Paste that
           report into the chat; the assistant scans the code and applies fixes

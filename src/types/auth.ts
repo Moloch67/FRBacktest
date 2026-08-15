@@ -11,13 +11,3 @@ export interface Profile {
   created_at: string
   updated_at: string
 }
-
-export interface SavedSession {
-  id: string
-  user_id: string
-  name: string
-  symbol: string
-  trades: unknown[]
-  created_at: string
-  updated_at: string
-}

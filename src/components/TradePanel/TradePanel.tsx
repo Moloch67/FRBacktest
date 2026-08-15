@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useTradeStore } from '../../store/tradeStore'
 import { useReplayStore } from '../../store/replayStore'
 import { useMarketStore } from '../../store/marketStore'
 import { formatCurrency } from '../../utils/format'
 import { instrumentOf } from '../../data/instruments'
 import Icon from '../ui/Icon'
+
+type OrderType = 'market' | 'limit'
 
 export default function TradePanel() {
   const [tradeType, setTradeType] = useState<'long' | 'short'>('long')
@@ -13,6 +15,9 @@ export default function TradePanel() {
   const [takeProfit, setTakeProfit] = useState('')
   const [slPips, setSlPips] = useState('')
   const [tpPips, setTpPips] = useState('')
+  const [orderType, setOrderType] = useState<OrderType>('market')
+  const [flash, setFlash] = useState<'win' | 'loss' | null>(null)
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const { addTrade, openTrades, closeTrade, updateSLTP } = useTradeStore()
   const currentIndex = useReplayStore((s) => s.currentIndex)
@@ -68,9 +73,47 @@ export default function TradePanel() {
   const currentPrice = currentCandle?.close ?? 0
   const openTrade = openTrades[0]
 
+  const handleCloseTrade = () => {
+    if (!openTrade) return
+    const win = openTrade.type === 'long'
+      ? currentPrice > openTrade.entryPrice
+      : openTrade.entryPrice > currentPrice
+    setFlash(win ? 'win' : 'loss')
+    if (flashTimer.current) clearTimeout(flashTimer.current)
+    flashTimer.current = setTimeout(() => setFlash(null), 950)
+    closeTrade(
+      openTrade.id,
+      currentPrice,
+      currentCandle.time,
+      currentIndex - market.data.findIndex((d) => d.time === openTrade.entryTime)
+    )
+  }
+
+  useEffect(() => () => {
+    if (flashTimer.current) clearTimeout(flashTimer.current)
+  }, [])
+
   return (
-    <div className="trade-panel">
-      <div className="panel-title">Trade Panel</div>
+    <div className={`trade-panel ${flash ? `flash-${flash}` : ''}`}>
+      <div className="tp-header">
+        <div className="tp-title">Trade Panel</div>
+        {!openTrade && (
+          <div className="tp-order-types">
+            <button
+              className={`tp-ot ${orderType === 'market' ? 'tp-ot-on' : ''}`}
+              onClick={() => setOrderType('market')}
+            >
+              Market
+            </button>
+            <button
+              className={`tp-ot ${orderType === 'limit' ? 'tp-ot-on' : ''}`}
+              onClick={() => setOrderType('limit')}
+            >
+              Limit
+            </button>
+          </div>
+        )}
+      </div>
 
       {openTrade ? (
         <div className="open-trade-detail">
@@ -82,13 +125,13 @@ export default function TradePanel() {
             <span className="mono">{openTrade.entryPrice.toFixed(dp)}</span>
           </div>
           <div className="trade-detail-row">
-            <span>SL</span>
+            <span>SL <span className="tp-drag-hint">(drag on chart)</span></span>
             <span className="mono">
               {openTrade.stopLoss > 0 ? openTrade.stopLoss.toFixed(dp) : '—'}
             </span>
           </div>
           <div className="trade-detail-row">
-            <span>TP</span>
+            <span>TP <span className="tp-drag-hint">(drag on chart)</span></span>
             <span className="mono">
               {openTrade.takeProfit > 0 ? openTrade.takeProfit.toFixed(dp) : '—'}
             </span>
@@ -141,20 +184,16 @@ export default function TradePanel() {
 
           <button
             className="btn-close-trade"
-            onClick={() => closeTrade(
-              openTrade.id,
-              currentPrice,
-              currentCandle.time,
-              currentIndex - market.data.findIndex((d) => d.time === openTrade.entryTime)
-            )}
+            onClick={handleCloseTrade}
           >
             Close Trade
           </button>
         </div>
       ) : (
         <>
-          <div className="entry-price-display mono">
-            Entry: {entryPrice.toFixed(dp)}
+          <div className="tp-entry-price">
+            <span className="tp-entry-label">Entry Price</span>
+            <span className="tp-entry-value mono">{entryPrice.toFixed(dp)}</span>
           </div>
 
           <div className="trade-type-select">
@@ -207,6 +246,10 @@ export default function TradePanel() {
 
             {riskAmount > 0 && (
               <div className="rr-display">
+                <div className="rr-bar">
+                  <div className="rr-bar-risk" style={{ flex: 1 }} />
+                  <div className="rr-bar-reward" style={{ flex: Math.min(rr, 5) }} />
+                </div>
                 <div className="rr-info">
                   <span>Risk: {formatCurrency(riskAmount)}</span>
                   <span>Reward: {formatCurrency(rewardAmount)}</span>
@@ -216,7 +259,7 @@ export default function TradePanel() {
             )}
 
             <button className="btn-place-trade" onClick={handlePlaceTrade}>
-              Place {tradeType === 'long' ? 'Long' : 'Short'} Trade
+              Place {orderType === 'market' ? '' : 'Limit '}{tradeType === 'long' ? 'Long' : 'Short'}
             </button>
           </div>
         </>
