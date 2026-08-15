@@ -7,38 +7,38 @@
 }
 
 :root {
-  --bg-primary: #0a0d12;
-  --bg-secondary: #0e1218;
-  --bg-tertiary: #141a23;
-  --bg-card: #0f131a;
-  --bg-hover: #1a212c;
-  --border-color: #1e2631;
-  --border-light: #2c3644;
-  --text-primary: #f0f3f7;
-  --text-secondary: #a9b2bf;
-  --text-muted: #7c8695;
+  --bg-primary: #14110e;
+  --bg-secondary: #181410;
+  --bg-tertiary: #1f1a15;
+  --bg-card: #171310;
+  --bg-hover: #242019;
+  --border-color: #2b251d;
+  --border-light: #3d362b;
+  --text-primary: #f1eade;
+  --text-secondary: #b5ab99;
+  --text-muted: #877d6d;
 
-  --accent-blue: #4f8dff;
-  --accent-blue-dim: rgba(79, 141, 255, 0.12);
-  --accent-green: #37c465;
-  --accent-red: #f0575d;
-  --accent-purple: #a78bfa;
-  --accent-orange: #d9a137;
-  --accent-cyan: #00d9ff;
-  --accent-violet: #8b5cf6;
+  --accent-blue: #cfa25e;
+  --accent-blue-dim: rgba(207, 162, 94, 0.12);
+  --accent-green: #6fae7a;
+  --accent-red: #cf6a5a;
+  --accent-purple: #a78fb0;
+  --accent-orange: #d9a15e;
+  --accent-cyan: #7fb4a8;
+  --accent-violet: #9a83c4;
 
-  --glow-blue: rgba(79, 141, 255, 0.4);
-  --glow-green: rgba(55, 196, 101, 0.4);
-  --glow-red: rgba(240, 87, 93, 0.4);
-  --glow-purple: rgba(167, 139, 250, 0.4);
-  --glow-cyan: rgba(0, 217, 255, 0.4);
+  --glow-blue: rgba(207, 162, 94, 0.28);
+  --glow-green: rgba(111, 174, 122, 0.3);
+  --glow-red: rgba(207, 106, 90, 0.3);
+  --glow-purple: rgba(167, 143, 176, 0.3);
+  --glow-cyan: rgba(127, 180, 168, 0.3);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.25);
-  --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.5);
   --shadow-glow-blue: 0 0 20px var(--glow-blue);
   --shadow-glow-green: 0 0 20px var(--glow-green);
   --shadow-glow-red: 0 0 20px var(--glow-red);
-  --focus-ring: 0 0 0 3px var(--accent-blue-dim);
+  --focus-ring: 0 0 0 3px rgba(207, 162, 94, 0.18);
 
   --sidebar-width: 216px;
   --header-height: 0px;
@@ -252,7 +252,7 @@ body {
   background: var(--accent-blue);
   cursor: pointer;
   border: 2px solid var(--bg-secondary);
-  box-shadow: 0 0 6px rgba(96, 165, 250, 0.4);
+  box-shadow: 0 0 6px rgba(207, 162, 94, 0.4);
 }
 
 .progress-labels {
@@ -302,8 +302,8 @@ body {
 }
 
 .play-btn:hover {
-  background: #4a94e8;
-  border-color: #4a94e8;
+  background: #ddb469;
+  border-color: #ddb469;
 }
 
 .speed-control {
@@ -1180,7 +1180,7 @@ body {
 }
 
 .plan-gate-list li::before {
-  content: '✓ ';
+  content: 'âœ“ ';
   color: var(--accent-green);
   font-weight: 700;
 }
@@ -1266,7 +1266,7 @@ body {
 }
 
 .plan-card-features li::before {
-  content: '✓ ';
+  content: 'âœ“ ';
   color: var(--accent-green);
   font-weight: 700;
 }
@@ -1586,7 +1586,7 @@ body {
 }
 
 .session-item.active {
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(207, 162, 94, 0.12);
 }
 
 .session-item.new {
@@ -1748,6 +1748,11 @@ body {
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   padding: 14px 16px;
+  transition: border var(--transition);
+}
+
+.journal-stat:hover {
+  border-color: var(--border-light);
 }
 
 .journal-stat-label {
@@ -1759,6 +1764,8 @@ body {
 }
 
 .journal-stat-value {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -2651,7 +2658,7 @@ body {
   padding: 9px 9px 9px 20px;
   border-radius: 999px;
   border: 1px solid var(--border-color);
-  background: rgba(16, 16, 19, 0.82);
+  background: rgba(22, 18, 14, 0.82);
   backdrop-filter: blur(14px);
 }
 
@@ -2745,19 +2752,20 @@ body {
   pointer-events: none;
   background: radial-gradient(
     ellipse at center,
-    rgba(91, 140, 245, 0.16) 0%,
-    rgba(91, 140, 245, 0.05) 42%,
+    rgba(207, 162, 94, 0.16) 0%,
+    rgba(207, 162, 94, 0.05) 42%,
     transparent 70%
   );
 }
 
 .lp-headline {
   position: relative;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(38px, 6.6vw, 74px);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -2.4px;
-  background: linear-gradient(180deg, #ffffff 26%, #8e8e99 100%);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -1.6px;
+  background: linear-gradient(180deg, #f6efe2 22%, #b5a582 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2979,10 +2987,11 @@ body {
 }
 
 .lp-section-head h2 {
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(24px, 3.4vw, 36px);
-  font-weight: 650;
-  letter-spacing: -1.1px;
-  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
 }
 
 .lp-section-head p {
@@ -3542,9 +3551,9 @@ kbd {
   z-index: 1;
 }
 
-.heat-cell.b1 { background: rgba(91, 140, 245, 0.25); }
-.heat-cell.b2 { background: rgba(91, 140, 245, 0.45); }
-.heat-cell.b3 { background: rgba(91, 140, 245, 0.7); }
+.heat-cell.b1 { background: rgba(207, 162, 94, 0.25); }
+.heat-cell.b2 { background: rgba(207, 162, 94, 0.45); }
+.heat-cell.b3 { background: rgba(207, 162, 94, 0.7); }
 .heat-cell.b4 { background: var(--accent-blue); }
 
 .heatmap-meta {
@@ -3570,7 +3579,7 @@ kbd {
   background: var(--bg-tertiary);
 }
 
-.heatmap-legend span.b1 { background: rgba(91, 140, 245, 0.25); }
+.heatmap-legend span.b1 { background: rgba(207, 162, 94, 0.25); }
 .heatmap-legend span.b4 { background: var(--accent-blue); }
 
 .check-list {
@@ -3762,7 +3771,7 @@ kbd {
 }
 
 .scanner-toggle:has(input:checked) {
-  border-color: rgba(91, 140, 245, 0.55);
+  border-color: rgba(207, 162, 94, 0.55);
   background: var(--accent-blue-dim);
   color: var(--accent-blue);
 }
@@ -3830,7 +3839,7 @@ kbd {
 }
 
 .portfolio-stat.on {
-  border-color: rgba(91, 140, 245, 0.6);
+  border-color: rgba(207, 162, 94, 0.6);
   background: linear-gradient(180deg, var(--accent-blue-dim), transparent 55%), var(--bg-card);
 }
 
@@ -4231,9 +4240,9 @@ kbd {
 }
 
 .cookie-pill.on {
-  color: #7ddc9a;
-  border-color: rgba(125, 220, 154, 0.4);
-  background: rgba(125, 220, 154, 0.08);
+  color: var(--accent-green);
+  border-color: rgba(111, 174, 122, 0.4);
+  background: rgba(111, 174, 122, 0.08);
 }
 
 .cookie-actions {
@@ -4698,7 +4707,7 @@ kbd {
 .lp-case-head {
   padding: 22px 26px;
   border-bottom: 1px solid var(--border-color);
-  background: linear-gradient(180deg, rgba(91, 140, 245, 0.08), transparent);
+  background: linear-gradient(180deg, rgba(207, 162, 94, 0.08), transparent);
 }
 
 .lp-case-head h3 {
@@ -5098,15 +5107,15 @@ kbd {
    =========================================================================== */
 
 @keyframes trade-flash-win {
-  0%   { box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.0), 0 0 24px 4px rgba(63, 185, 80, 0.55); }
-  70%  { box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.35), 0 0 18px 2px rgba(63, 185, 80, 0.25); }
-  100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0), 0 0 0 0 rgba(63, 185, 80, 0); }
+  0%   { box-shadow: 0 0 0 2px rgba(111, 174, 122, 0.0), 0 0 24px 4px rgba(111, 174, 122, 0.55); }
+  70%  { box-shadow: 0 0 0 2px rgba(111, 174, 122, 0.35), 0 0 18px 2px rgba(111, 174, 122, 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(111, 174, 122, 0), 0 0 0 0 rgba(111, 174, 122, 0); }
 }
 
 @keyframes trade-flash-loss {
-  0%   { box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.0), 0 0 24px 4px rgba(229, 72, 77, 0.45); }
-  70%  { box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.3), 0 0 18px 2px rgba(229, 72, 77, 0.2); }
-  100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0), 0 0 0 0 rgba(229, 72, 77, 0); }
+  0%   { box-shadow: 0 0 0 2px rgba(207, 106, 90, 0.0), 0 0 24px 4px rgba(207, 106, 90, 0.45); }
+  70%  { box-shadow: 0 0 0 2px rgba(207, 106, 90, 0.3), 0 0 18px 2px rgba(207, 106, 90, 0.2); }
+  100% { box-shadow: 0 0 0 0 rgba(207, 106, 90, 0), 0 0 0 0 rgba(207, 106, 90, 0); }
 }
 
 .trade-panel.flash-win {
@@ -5347,7 +5356,7 @@ kbd {
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4557;
+  background: #4a4235;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -5661,8 +5670,8 @@ textarea::placeholder {
 }
 
 /* ===========================================================================
-   V4 UI OVERHAUL — Design System Additions
-   Tech Forward: Professional dopamine — subtle glows, refined animations,
+   V4 UI OVERHAUL â€” Design System Additions
+   Tech Forward: Professional dopamine â€” subtle glows, refined animations,
    gradient accents, premium depth.
    =========================================================================== */
 
@@ -6413,8 +6422,8 @@ textarea::placeholder {
   pointer-events: none;
   background: radial-gradient(
     ellipse at center,
-    rgba(167, 139, 250, 0.08) 0%,
-    rgba(167, 139, 250, 0.03) 40%,
+    rgba(207, 162, 94, 0.08) 0%,
+    rgba(207, 162, 94, 0.03) 40%,
     transparent 70%
   );
 }
@@ -6658,4 +6667,80 @@ textarea::placeholder {
 
 .sidebar-progress-streak {
   animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ===========================================================================
+   Chart SL/TP handles (TradingView-style drag labels)
+   =========================================================================== */
+
+.chart-handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.chart-handle {
+  position: absolute;
+  right: 76px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  backdrop-filter: blur(6px);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.chart-handle.dragging {
+  cursor: ns-resize;
+}
+
+.chart-handle.entry {
+  background: rgba(207, 162, 94, 0.1);
+  border-color: rgba(207, 162, 94, 0.45);
+  color: #e0bd85;
+  cursor: default;
+}
+
+.chart-handle.sl {
+  background: rgba(207, 106, 90, 0.12);
+  border-color: rgba(207, 106, 90, 0.5);
+  color: #e08d7f;
+}
+
+.chart-handle.sl:hover,
+.chart-handle.sl.dragging {
+  border-color: #e08d7f;
+  box-shadow: 0 0 10px rgba(207, 106, 90, 0.35);
+}
+
+.chart-handle.tp {
+  background: rgba(111, 174, 122, 0.12);
+  border-color: rgba(111, 174, 122, 0.5);
+  color: #8fbf8f;
+}
+
+.chart-handle.tp:hover,
+.chart-handle.tp.dragging {
+  border-color: #8fbf8f;
+  box-shadow: 0 0 10px rgba(111, 174, 122, 0.35);
+}
+
+.chart-handle-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  opacity: 0.85;
+}
+
+.chart-handle-price {
+  font-size: 10px;
+  font-weight: 600;
 }

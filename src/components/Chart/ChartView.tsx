@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import {
   createChart,
   createSeriesMarkers,
@@ -16,18 +16,22 @@ import {
 import { useMarketStore } from '../../store/marketStore'
 import { useReplayStore } from '../../store/replayStore'
 import { useTradeStore } from '../../store/tradeStore'
+import { instrumentOf } from '../../data/instruments'
 
 const C = {
-  bg: '#0a0d12',
-  text: '#7c8695',
-  grid: '#1e2631',
-  up: '#37c465',
-  down: '#f0575d',
-  entry: '#4f8dff',
-  sl: '#f0575d',
-  tp: '#37c465',
-  slDrag: '#ff6b6b',
-  tpDrag: '#4ade80',
+  bg: '#14110e',
+  text: '#877d6d',
+  grid: '#241f18',
+  up: '#6fae7a',
+  down: '#cf6a5a',
+  entry: '#cfa25e',
+  sl: '#cf6a5a',
+  tp: '#6fae7a',
+  slDrag: '#e08d7f',
+  tpDrag: '#8fbf8f',
+  crosshair: '#4a4235',
+  crosshairLabel: '#2b251d',
+  markerNeutral: '#8a8172',
 }
 
 type DragTarget = 'sl' | 'tp' | null
@@ -39,23 +43,59 @@ export default function ChartView() {
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null)
   const priceLinesRef = useRef<IPriceLine[]>([])
   const userMovedRef = useRef(false)
-  
+  const handleRefs = useRef<{
+    entry: HTMLDivElement | null
+    sl: HTMLDivElement | null
+    tp: HTMLDivElement | null
+  }>({ entry: null, sl: null, tp: null })
+
   const dragRef = useRef<{
     target: DragTarget
-    startY: number
-    startPrice: number
     currentPrice: number
-  }>({
-    target: null,
-    startY: 0,
-    startPrice: 0,
-    currentPrice: 0,
-  })
+  }>({ target: null, currentPrice: 0 })
+
+  const [dragPreview, setDragPreview] = useState<{
+    target: 'sl' | 'tp'
+    price: number
+  } | null>(null)
 
   const market = useMarketStore((s) => s.market)
   const currentIndex = useReplayStore((s) => s.currentIndex)
   const openTrades = useTradeStore((s) => s.openTrades)
   const closedTrades = useTradeStore((s) => s.closedTrades)
+
+  const openTrade = openTrades[0]
+  const dp = instrumentOf(market.symbol).decimals
+
+  /** Re-position the overlay handles to match the price lines on screen. */
+  const updateHandles = useCallback(() => {
+    const series = seriesRef.current
+    if (!series) return
+    const trade = useTradeStore.getState().openTrades[0]
+
+    const place = (
+      el: HTMLDivElement | null,
+      price: number | null | undefined
+    ) => {
+      if (!el) return
+      if (price == null || price <= 0) {
+        el.style.display = 'none'
+        return
+      }
+      const y = series.priceToCoordinate(price)
+      if (y === null) {
+        el.style.display = 'none'
+        return
+      }
+      el.style.display = 'flex'
+      el.style.top = `${y}px`
+    }
+
+    place(handleRefs.current.entry, trade?.entryPrice)
+    const preview = dragRef.current.target
+    place(handleRefs.current.sl, preview === 'sl' ? dragRef.current.currentPrice : trade?.stopLoss)
+    place(handleRefs.current.tp, preview === 'tp' ? dragRef.current.currentPrice : trade?.takeProfit)
+  }, [])
 
   const initChart = useCallback(() => {
     if (!containerRef.current) return
@@ -72,8 +112,8 @@ export default function ChartView() {
       },
       crosshair: {
         mode: CrosshairMode.Normal,
-        vertLine: { color: '#3a3a42', labelBackgroundColor: '#2e2e34' },
-        horzLine: { color: '#3a3a42', labelBackgroundColor: '#2e2e34' },
+        vertLine: { color: C.crosshair, labelBackgroundColor: C.crosshairLabel },
+        horzLine: { color: C.crosshair, labelBackgroundColor: C.crosshairLabel },
       },
       timeScale: {
         borderColor: C.grid,
@@ -97,7 +137,7 @@ export default function ChartView() {
       wickUpColor: C.up,
       wickDownColor: C.down,
       priceLineVisible: true,
-      priceLineColor: '#4a4a52',
+      priceLineColor: C.crosshair,
       priceLineStyle: LineStyle.Dotted,
     })
 
@@ -107,6 +147,7 @@ export default function ChartView() {
 
     chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
       userMovedRef.current = true
+      updateHandles()
     })
 
     chart.subscribeClick((param) => {
@@ -126,6 +167,7 @@ export default function ChartView() {
           width: containerRef.current.clientWidth,
           height: containerRef.current.clientHeight,
         })
+        updateHandles()
       }
     }
     window.addEventListener('resize', handleResize)
@@ -138,7 +180,7 @@ export default function ChartView() {
       markersRef.current = null
       priceLinesRef.current = []
     }
-  }, [])
+  }, [updateHandles])
 
   useEffect(() => {
     const cleanup = initChart()
@@ -160,7 +202,8 @@ export default function ChartView() {
     }))
     seriesRef.current.setData(data)
     if (!userMovedRef.current) chartRef.current?.timeScale().fitContent()
-  }, [market.data, currentIndex])
+    updateHandles()
+  }, [market.data, currentIndex, updateHandles])
 
   useEffect(() => {
     const series = seriesRef.current
@@ -188,7 +231,8 @@ export default function ChartView() {
     add(trade.entryPrice, C.entry, 'Entry')
     if (trade.stopLoss) add(trade.stopLoss, C.sl, 'SL')
     if (trade.takeProfit) add(trade.takeProfit, C.tp, 'TP')
-  }, [openTrades])
+    updateHandles()
+  }, [openTrades, updateHandles])
 
   useEffect(() => {
     if (!markersRef.current) return
@@ -199,7 +243,7 @@ export default function ChartView() {
       markers.push({
         time: (t.entryTime / 1000) as Time,
         position: t.type === 'long' ? 'belowBar' : 'aboveBar',
-        color: '#6a6a73',
+        color: C.markerNeutral,
         shape: t.type === 'long' ? 'arrowUp' : 'arrowDown',
         text: t.type === 'long' ? 'B' : 'S',
       })
@@ -228,6 +272,89 @@ export default function ChartView() {
     markers.sort((a, b) => (a.time as number) - (b.time as number))
     markersRef.current.setMarkers(markers)
   }, [closedTrades, openTrades])
+
+  /** Commit a finished drag to the trade store. */
+  const commitDrag = useCallback(() => {
+    const { target, currentPrice } = dragRef.current
+    dragRef.current = { target: null, currentPrice: 0 }
+    setDragPreview(null)
+
+    if (!target) return
+    const trade = useTradeStore.getState().openTrades[0]
+    if (!trade) return
+
+    const lineIndex = target === 'sl' ? 1 : 2
+    const line = priceLinesRef.current[lineIndex]
+    if (line) {
+      line.applyOptions({
+        price: currentPrice,
+        color: target === 'sl' ? C.sl : C.tp,
+        lineWidth: 1,
+      })
+    }
+
+    if (target === 'sl') {
+      useTradeStore.getState().updateSLTP(trade.id, currentPrice, trade.takeProfit)
+    } else {
+      useTradeStore.getState().updateSLTP(trade.id, trade.stopLoss, currentPrice)
+    }
+    updateHandles()
+  }, [updateHandles])
+
+  /** Move the dragged price line + label to a pixel position. */
+  const moveDrag = useCallback(
+    (clientY: number) => {
+      const series = seriesRef.current
+      const container = containerRef.current
+      if (!series || !container) return
+
+      const rect = container.getBoundingClientRect()
+      const y = clientY - rect.top
+      const price = series.coordinateToPrice(y)
+      if (price === null || price === undefined) return
+
+      const target = dragRef.current.target
+      if (!target) return
+      dragRef.current.currentPrice = price
+
+      const lineIndex = target === 'sl' ? 1 : 2
+      const line = priceLinesRef.current[lineIndex]
+      if (line) {
+        line.applyOptions({
+          price,
+          color: target === 'sl' ? C.slDrag : C.tpDrag,
+          lineWidth: 2,
+        })
+      }
+      setDragPreview({ target, price })
+      updateHandles()
+    },
+    [updateHandles]
+  )
+
+  /** Start dragging from a handle label (TradingView-style). */
+  const startHandleDrag = useCallback(
+    (target: 'sl' | 'tp', e: React.MouseEvent) => {
+      e.preventDefault()
+      e.stopPropagation()
+      const trade = useTradeStore.getState().openTrades[0]
+      if (!trade) return
+      const start = target === 'sl' ? trade.stopLoss : trade.takeProfit
+      if (!start) return
+
+      dragRef.current = { target, currentPrice: start }
+
+      const onMove = (ev: MouseEvent) => moveDrag(ev.clientY)
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove)
+        window.removeEventListener('mouseup', onUp)
+        commitDrag()
+      }
+      window.addEventListener('mousemove', onMove)
+      window.addEventListener('mouseup', onUp)
+    },
+    [moveDrag, commitDrag]
+  )
 
   useEffect(() => {
     const container = containerRef.current
@@ -261,92 +388,99 @@ export default function ChartView() {
     }
 
     const handleMouseDown = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest('.chart-handle')) return
       const pos = getMousePos(e)
       const target = findNearbyLine(pos.y)
-      
+
       if (target) {
         e.preventDefault()
         const trade = useTradeStore.getState().openTrades[0]
         if (!trade) return
-
         dragRef.current = {
           target,
-          startY: pos.y,
-          startPrice: target === 'sl' ? trade.stopLoss : trade.takeProfit,
           currentPrice: target === 'sl' ? trade.stopLoss : trade.takeProfit,
         }
 
-        container.style.cursor = 'ns-resize'
+        const onMove = (ev: MouseEvent) => moveDrag(ev.clientY)
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove)
+          window.removeEventListener('mouseup', onUp)
+          commitDrag()
+        }
+        window.addEventListener('mousemove', onMove)
+        window.addEventListener('mouseup', onUp)
       }
     }
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (dragRef.current.target) return
       const pos = getMousePos(e)
-      
-      if (dragRef.current.target) {
-        const price = series.coordinateToPrice(pos.y)
-        if (price === null || price === undefined) return
-
-        dragRef.current.currentPrice = price
-
-        const lineIndex = dragRef.current.target === 'sl' ? 1 : 2
-        const line = priceLinesRef.current[lineIndex]
-        if (line) {
-          line.applyOptions({
-            price,
-            color: dragRef.current.target === 'sl' ? C.slDrag : C.tpDrag,
-            lineWidth: 2,
-          })
-        }
-      } else {
-        const target = findNearbyLine(pos.y)
-        container.style.cursor = target ? 'ns-resize' : 'crosshair'
-      }
-    }
-
-    const handleMouseUp = () => {
-      if (dragRef.current.target) {
-        const trade = useTradeStore.getState().openTrades[0]
-        if (!trade) return
-
-        const lineIndex = dragRef.current.target === 'sl' ? 1 : 2
-        const line = priceLinesRef.current[lineIndex]
-        
-        if (line) {
-          const newPrice = dragRef.current.currentPrice
-          if (dragRef.current.target === 'sl') {
-            useTradeStore.getState().updateSLTP(trade.id, newPrice, trade.takeProfit)
-          } else {
-            useTradeStore.getState().updateSLTP(trade.id, trade.stopLoss, newPrice)
-          }
-
-          line.applyOptions({
-            color: dragRef.current.target === 'sl' ? C.sl : C.tp,
-            lineWidth: 1,
-          })
-        }
-
-        dragRef.current = { target: null, startY: 0, startPrice: 0, currentPrice: 0 }
-        container.style.cursor = 'crosshair'
-      }
+      const target = findNearbyLine(pos.y)
+      container.style.cursor = target ? 'ns-resize' : 'crosshair'
     }
 
     container.addEventListener('mousedown', handleMouseDown)
     container.addEventListener('mousemove', handleMouseMove)
-    container.addEventListener('mouseup', handleMouseUp)
-    container.addEventListener('mouseleave', handleMouseUp)
+    container.addEventListener('mouseleave', () => {
+      container.style.cursor = 'crosshair'
+    })
 
     return () => {
       container.removeEventListener('mousedown', handleMouseDown)
       container.removeEventListener('mousemove', handleMouseMove)
-      container.removeEventListener('mouseup', handleMouseUp)
-      container.removeEventListener('mouseleave', handleMouseUp)
     }
-  }, [])
+  }, [moveDrag, commitDrag])
+
+  const slDisplay = dragPreview?.target === 'sl' ? dragPreview.price : openTrade?.stopLoss
+  const tpDisplay = dragPreview?.target === 'tp' ? dragPreview.price : openTrade?.takeProfit
 
   return (
     <div className="chart-wrap">
       <div ref={containerRef} className="chart-container" style={{ cursor: 'crosshair' }} />
+
+      {openTrade && (
+        <div className="chart-handles" aria-hidden="true">
+          <div
+            ref={(el) => {
+              handleRefs.current.entry = el
+            }}
+            className="chart-handle entry"
+          >
+            <span className="chart-handle-tag">Entry</span>
+            <span className="chart-handle-price mono">{openTrade.entryPrice.toFixed(dp)}</span>
+          </div>
+          {openTrade.stopLoss > 0 && (
+            <div
+              ref={(el) => {
+                handleRefs.current.sl = el
+              }}
+              className={`chart-handle sl${dragPreview?.target === 'sl' ? ' dragging' : ''}`}
+              onMouseDown={(e) => startHandleDrag('sl', e)}
+              title="Drag to move stop loss"
+            >
+              <span className="chart-handle-tag">SL</span>
+              <span className="chart-handle-price mono">
+                {(slDisplay ?? 0).toFixed(dp)}
+              </span>
+            </div>
+          )}
+          {openTrade.takeProfit > 0 && (
+            <div
+              ref={(el) => {
+                handleRefs.current.tp = el
+              }}
+              className={`chart-handle tp${dragPreview?.target === 'tp' ? ' dragging' : ''}`}
+              onMouseDown={(e) => startHandleDrag('tp', e)}
+              title="Drag to move take profit"
+            >
+              <span className="chart-handle-tag">TP</span>
+              <span className="chart-handle-price mono">
+                {(tpDisplay ?? 0).toFixed(dp)}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
