@@ -1,4 +1,4 @@
-﻿import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { PLANS, PLAN_ORDER } from '../config/plans'
 import Icon, { type IconName } from '../components/ui/Icon'
@@ -170,7 +170,7 @@ const REVIEWS: Review[] = [
 ]
 
 /** Deterministic avatar tint per reviewer, from a small brand-friendly set. */
-const AVATAR_TINTS = ['#cfa25e', '#6fae7a', '#a78fb0', '#cf8a5e', '#7fb4a8', '#d9a15e']
+const AVATAR_TINTS = ['#2dd4a7', '#22c55e', '#a78bfa', '#f05252', '#22d3ee', '#f59e0b']
 function initials(name: string): string {
   return name
     .split(' ')
@@ -262,8 +262,9 @@ export default function LandingPage() {
         </div>
 
         <div className="lp-features">
-          {FEATURES.map((f) => (
+          {FEATURES.map((f, i) => (
             <article key={f.title} className="lp-feature">
+              <span className="lp-feature-num mono">{String(i + 1).padStart(2, '0')}</span>
               <span className="lp-feature-icon">
                 <Icon name={f.icon} size={17} />
               </span>
