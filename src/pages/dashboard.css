@@ -1,4 +1,4 @@
-/* Dashboard PREVIEW concept (/dashboard-preview) — non-destructive, isolated.
+/* Dashboard PREVIEW concept (/dashboard-preview) Ã¢â‚¬â€ non-destructive, isolated.
    Premium trader-terminal styling: dense, gradient accents, mono numbers.
    Every selector is .dpv-scoped so it cannot affect the live dashboard. */
 .dpv {
@@ -6,7 +6,7 @@
   margin: 0 auto;
   padding: 4px 4px 40px;
 }
-/* Block flow with margin spacing — NOT a flex column, which would let
+/* Block flow with margin spacing Ã¢â‚¬â€ NOT a flex column, which would let
    .main-content's height constrain and shrink the children (the streak strip
    collapsed to 2px that way). */
 .dpv > * + * {
@@ -25,8 +25,8 @@
   border: 1px solid var(--border-color);
   border-radius: 16px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(91, 140, 245, 0.14), transparent 55%),
-    radial-gradient(120% 160% at 100% 0%, rgba(63, 185, 80, 0.10), transparent 50%),
+    radial-gradient(120% 140% at 0% 0%, rgba(45, 212, 167, 0.14), transparent 55%),
+    radial-gradient(120% 160% at 100% 0%, rgba(34, 197, 94, 0.10), transparent 50%),
     var(--bg-secondary);
   overflow: hidden;
 }
@@ -48,11 +48,11 @@
 .dpv-hero-sub { font-size: var(--fs-xs); color: var(--text-muted); }
 .dpv-chip {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 9px; border-radius: 999px;
+  padding: 4px 9px; border-radius: 5px;
   font-size: var(--fs-xs); font-weight: 600;
 }
-.dpv-chip.up { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
-.dpv-chip.down { color: var(--accent-red); background: rgba(229, 72, 77, 0.12); }
+.dpv-chip.up { color: var(--accent-green); background: rgba(34, 197, 94, 0.12); }
+.dpv-chip.down { color: var(--accent-red); background: rgba(240, 82, 82, 0.12); }
 .dpv-hero-side { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .dpv-spark { width: 190px; height: 48px; display: block; }
 .dpv-cta {
@@ -60,10 +60,10 @@
   padding: 10px 18px; border: none; border-radius: 10px;
   background: linear-gradient(180deg, #6d99f7, var(--accent-blue));
   color: #fff; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
-  box-shadow: 0 6px 20px rgba(91, 140, 245, 0.35);
+  box-shadow: 0 6px 20px rgba(45, 212, 167, 0.35);
   transition: transform var(--transition), box-shadow var(--transition);
 }
-.dpv-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(91, 140, 245, 0.45); }
+.dpv-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(45, 212, 167, 0.45); }
 
 /* KPI row */
 .dpv-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -107,7 +107,7 @@
   font-size: var(--fs-sm);
 }
 
-/* Grids — align-items:stretch (default) keeps both columns equal height */
+/* Grids Ã¢â‚¬â€ align-items:stretch (default) keeps both columns equal height */
 .dpv-grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; }
 .dpv-grid-2 { grid-template-columns: 1fr 1fr; }
 /* Uniform panel heights so the columns line up on a shared baseline */
@@ -124,8 +124,8 @@
 .dpv-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .dpv-panel-title { font-size: var(--fs-md); font-weight: 600; }
 .dpv-panel-meta { font-size: var(--fs-xs); color: var(--text-muted); }
-.dpv-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; }
-.dpv-badge.live { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
+.dpv-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 5px; }
+.dpv-badge.live { color: var(--accent-green); background: rgba(34, 197, 94, 0.12); }
 
 .dpv-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--bg-tertiary); }
 .dpv-seg button {
@@ -168,8 +168,8 @@
 .dpv-trade { display: grid; grid-template-columns: 26px 1fr 56px 72px; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-color); }
 .dpv-trade:last-child { border-bottom: none; }
 .dpv-dir { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-.dpv-dir.long { color: var(--accent-green); background: rgba(63, 185, 80, 0.12); }
-.dpv-dir.short { color: var(--accent-red); background: rgba(229, 72, 77, 0.12); }
+.dpv-dir.long { color: var(--accent-green); background: rgba(34, 197, 94, 0.12); }
+.dpv-dir.short { color: var(--accent-red); background: rgba(240, 82, 82, 0.12); }
 .dpv-trade-sym { font-size: var(--fs-sm); font-weight: 500; }
 .dpv-trade-r { font-size: var(--fs-sm); text-align: right; color: var(--text-secondary); }
 .dpv-trade-pnl { font-size: var(--fs-sm); font-weight: 600; text-align: right; }

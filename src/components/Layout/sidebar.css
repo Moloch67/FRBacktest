@@ -168,3 +168,137 @@
 .app-layout.sidebar-collapsed .plan-badge { justify-content: center; padding: 8px 0; }
 .app-layout.sidebar-collapsed .account-row { flex-direction: column; gap: 6px; }
 .app-layout.sidebar-collapsed .account-info { justify-content: center; padding: 4px 0; }
+
+/* ---- Design System v2: Linear-grade sidebar ---- */
+
+.sidebar-logo-mark {
+  background: linear-gradient(135deg, #3ee0b4, #2dd4a7);
+  color: #04241c;
+  border-radius: 7px;
+  box-shadow: 0 0 12px rgba(45, 212, 167, 0.35);
+}
+
+.sidebar .nav-item {
+  border-radius: 7px;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar .nav-item:hover {
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.sidebar .nav-item:active {
+  transform: scale(0.98);
+}
+
+.sidebar .nav-item.active {
+  background: linear-gradient(90deg, rgba(45, 212, 167, 0.14), rgba(45, 212, 167, 0.05));
+  color: #5eead4;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 167, 0.22);
+}
+
+.sidebar .nav-item.active::before {
+  background: linear-gradient(180deg, #3ee0b4, #2dd4a7);
+  box-shadow: 0 0 8px rgba(45, 212, 167, 0.8);
+}
+
+.nav-group-title {
+  letter-spacing: 0.12em;
+}
+
+.sidebar-section {
+  margin: 0 12px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 60%), var(--bg-card);
+}
+
+.sidebar-section-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.market-select {
+  width: 100%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 6px 8px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.market-select:focus {
+  outline: none;
+  border-color: rgba(45, 212, 167, 0.55);
+  box-shadow: 0 0 0 3px rgba(45, 212, 167, 0.12);
+}
+
+.data-tag {
+  margin-top: 8px;
+}
+
+.data-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.data-tag.real::before {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--glow-green);
+  animation: data-pulse 2s ease-in-out infinite;
+}
+
+@keyframes data-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.plan-badge {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--bg-card);
+  padding: 8px 10px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.plan-badge:hover {
+  border-color: var(--border-light);
+  transform: translateY(-1px);
+}
+
+.plan-dot {
+  box-shadow: 0 0 6px currentColor;
+}
+
+.account-avatar {
+  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-hover));
+  box-shadow: inset 0 0 0 1px var(--border-light);
+  font-weight: 700;
+}
+
+.sidebar-legal a {
+  color: var(--text-muted);
+  font-size: 10px;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sidebar-legal a:hover {
+  color: var(--text-secondary);
+}
