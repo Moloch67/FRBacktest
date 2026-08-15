@@ -19,19 +19,19 @@ import { useTradeStore } from '../../store/tradeStore'
 import { instrumentOf } from '../../data/instruments'
 
 const C = {
-  bg: '#0a0c0e',
-  text: '#7a8590',
-  grid: '#161b20',
-  up: '#22c55e',
+  bg: '#000000',
+  text: '#666666',
+  grid: '#141414',
+  up: '#0cce6b',
   down: '#f05252',
-  entry: '#2dd4a7',
+  entry: '#3291ff',
   sl: '#f05252',
-  tp: '#22c55e',
+  tp: '#0cce6b',
   slDrag: '#f98b8b',
   tpDrag: '#4ade80',
-  crosshair: '#38414b',
-  crosshairLabel: '#1c2125',
-  markerNeutral: '#5c6670',
+  crosshair: '#333333',
+  crosshairLabel: '#1a1a1a',
+  markerNeutral: '#808080',
 }
 
 type DragTarget = 'sl' | 'tp' | null

@@ -170,7 +170,7 @@ const REVIEWS: Review[] = [
 ]
 
 /** Deterministic avatar tint per reviewer, from a small brand-friendly set. */
-const AVATAR_TINTS = ['#2dd4a7', '#22c55e', '#a78bfa', '#f05252', '#22d3ee', '#f59e0b']
+const AVATAR_TINTS = ['#3291ff', '#5e6ad2', '#7c8794', '#a1a1a1', '#666666', '#2b2b2b']
 function initials(name: string): string {
   return name
     .split(' ')
