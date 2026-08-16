@@ -12,7 +12,7 @@ import MonteCarloPanel from '../components/Journal/MonteCarloPanel'
 import InsightsPanel from '../components/Journal/InsightsPanel'
 import PlanGate from '../components/Auth/PlanGate'
 import type { JournalEntry } from '../types/journal'
-import Icon from '../components/ui/Icon'
+import Icon, { type IconName } from '../components/ui/Icon'
 
 type Outcome = 'all' | 'wins' | 'losses'
 type GroupBy = 'setup' | 'tags' | 'emotion' | 'symbol'
@@ -154,28 +154,36 @@ export default function JournalPage() {
       ) : (
         <>
           <div className="journal-stats">
-            <Stat label="Trades" value={String(stats.total)} />
+            <Stat label="Trades" value={String(stats.total)} icon="journal" />
             <Stat
               label="Win rate"
               value={`${stats.winRate.toFixed(1)}%`}
               tone={stats.winRate >= 50 ? 'good' : 'bad'}
+              icon="target"
             />
             <Stat
               label="Net P&L"
               value={formatCurrency(stats.netPnL)}
               tone={stats.netPnL >= 0 ? 'good' : 'bad'}
+              icon={stats.netPnL >= 0 ? 'trendUp' : 'trendDown'}
             />
             <Stat
               label="Expectancy"
               value={`${stats.avgR.toFixed(2)}R`}
               tone={stats.avgR >= 0 ? 'good' : 'bad'}
+              icon="sparkles"
             />
             <Stat
               label="Profit factor"
               value={formatNumber(stats.profitFactor)}
               tone={stats.profitFactor >= 1 ? 'good' : 'bad'}
+              icon="stats"
             />
-            <Stat label="Best / worst" value={`${stats.bestR.toFixed(1)}R / ${stats.worstR.toFixed(1)}R`} />
+            <Stat
+              label="Best / worst"
+              value={`${stats.bestR.toFixed(1)}R / ${stats.worstR.toFixed(1)}R`}
+              icon="flame"
+            />
           </div>
 
           <section className="journal-breakdown">
@@ -279,62 +287,59 @@ export default function JournalPage() {
             />
           </div>
 
-          <div className="admin-table-wrap">
-            <table className="admin-table journal-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Market</th>
-                  <th>Side</th>
-                  <th>Setup</th>
-                  <th>Tags</th>
-                  <th className="num">R</th>
-                  <th className="num">P&L</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((e) => (
-                  <tr
-                    key={e.id}
-                    className="journal-row"
-                    onClick={() => setSelected(e.id)}
-                  >
-                    <td className="admin-date">{formatDate(e.entry_time)}</td>
-                    <td className="mono">{e.symbol}</td>
-                    <td>
-                      <span className={`badge-${e.direction}`}>
+          <div className="jt-grid">
+            {filtered.map((e) => {
+              const pnl = e.pnl ?? 0
+              const win = pnl >= 0
+              return (
+                <article
+                  key={e.id}
+                  className={`jt-card ${win ? 'win' : 'loss'}`}
+                  onClick={() => setSelected(e.id)}
+                >
+                  <span className="jt-rail" aria-hidden="true" />
+                  <div className="jt-main">
+                    <div className="jt-top">
+                      <span className={`jt-dir-icon ${e.direction}`}>
+                        <Icon
+                          name={e.direction === 'long' ? 'arrowUpRight' : 'arrowDownRight'}
+                          size={14}
+                        />
+                      </span>
+                      <span className="jt-symbol mono">{e.symbol}</span>
+                      <span className={`jt-dir ${e.direction}`}>
                         {e.direction.toUpperCase()}
                       </span>
-                    </td>
-                    <td>{e.setup ?? <span className="muted">—</span>}</td>
-                    <td>
-                      {e.tags.length === 0 ? (
-                        <span className="muted">—</span>
+                      <span className="jt-date">{formatDate(e.entry_time)}</span>
+                    </div>
+                    <div className="jt-meta">
+                      {e.setup ? (
+                        <span className="jt-setup">{e.setup}</span>
                       ) : (
-                        <div className="tag-cell">
-                          {e.tags.slice(0, 2).map((t) => (
-                            <span key={t} className="tag-pill">{t}</span>
-                          ))}
-                          {e.tags.length > 2 && (
-                            <span className="tag-pill">+{e.tags.length - 2}</span>
-                          )}
-                        </div>
+                        <span className="jt-setup muted">No setup</span>
                       )}
-                    </td>
-                    <td className={`mono num ${(e.r_multiple ?? 0) >= 0 ? 'profit' : 'loss'}`}>
-                      {e.r_multiple?.toFixed(2) ?? '—'}
-                    </td>
-                    <td className={`mono num ${(e.pnl ?? 0) >= 0 ? 'profit' : 'loss'}`}>
-                      {formatCurrency(e.pnl ?? 0)}
-                    </td>
-                    <td className="journal-chevron">
-                      <Icon name="chevronRight" size={14} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      {e.tags.slice(0, 3).map((t) => (
+                        <span key={t} className="jt-tag">{t}</span>
+                      ))}
+                      {e.tags.length > 3 && (
+                        <span className="jt-tag jt-tag-more">+{e.tags.length - 3}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="jt-nums">
+                    <span className={`jt-r mono ${win ? 'profit' : 'loss'}`}>
+                      {e.r_multiple != null ? `${e.r_multiple.toFixed(2)}R` : '—'}
+                    </span>
+                    <span className={`jt-pnl mono ${win ? 'profit' : 'loss'}`}>
+                      {formatCurrency(pnl)}
+                    </span>
+                  </div>
+                  <span className="jt-chev" aria-hidden="true">
+                    <Icon name="chevronRight" size={15} />
+                  </span>
+                </article>
+              )
+            })}
           </div>
 
           {filtered.length === 0 && (
@@ -357,14 +362,23 @@ function Stat({
   label,
   value,
   tone,
+  icon,
 }: {
   label: string
   value: string
   tone?: 'good' | 'bad'
+  icon?: IconName
 }) {
   return (
     <div className={`journal-stat ${tone ?? ''}`}>
-      <div className="journal-stat-label">{label}</div>
+      <div className="journal-stat-top">
+        {icon && (
+          <span className={`journal-stat-icon ${tone ?? ''}`}>
+            <Icon name={icon} size={13} />
+          </span>
+        )}
+        <div className="journal-stat-label">{label}</div>
+      </div>
       <div className={`journal-stat-value mono ${tone ?? ''}`}>{value}</div>
     </div>
   )
